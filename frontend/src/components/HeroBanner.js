@@ -2,9 +2,11 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/data/translations';
-import GroceryHeroCharacter from '@/components/ui/GroceryHeroCharacter';
+
+const GroceryHeroCharacter = dynamic(() => import('@/components/ui/GroceryHeroCharacter'), { ssr: false });
 
 /**
  * HeroBanner Component - Grocero Style
@@ -18,7 +20,7 @@ export default function HeroBanner({ content }) {
     const displayTitle = content?.hero_title || "Your One-Stop Shop for Organic Products";
     const displayDesc = content?.hero_desc || "Fresh. Halal. Delivered to Your Door — We care about what goes into your kitchen for your better life and better health.";
     const displayCTA = content?.hero_cta || t.shop_now || "Shop Now";
-    const displayImage = content?.hero_image || "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1200";
+   const displayImage = content?.hero_image || "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1200";
     const displayBadgeText = content?.hero_badge_text || "The best offline grocery store in Germany";
     const displayRating = content?.hero_rating || "4.8 Ratings";
     const displayTrustText = content?.hero_trust_text || "Trusted by 12k+ Customers";
@@ -142,19 +144,16 @@ export default function HeroBanner({ content }) {
                             </div>
                         </div>
 
-                        {/* ── Right Column — Hero Image ── */}
+                        {/* ── Right Column — Hero 3D Character ── */}
                         <div className="relative flex items-end justify-center order-1 lg:order-2 animate-fade-in animate-delay-200">
-                            {/* Glow behind image */}
+                            {/* Glow behind character */}
                             <div
                                 className="absolute bottom-[10%] left-1/2 -translate-x-1/2 w-[80%] h-[60%] rounded-full blur-3xl opacity-20"
                                 style={{ background: 'radial-gradient(circle, #c3d334ff, transparent)' }}
                             />
 
-                            <div className="relative w-full max-w-[420px] md:max-w-[500px] lg:max-w-[540px] aspect-square perspective-2000">
-                                <div className="relative w-full h-full preserve-3d">
-                                    <GroceryHeroCharacter />
-                                </div>
-                                {/* Gradient overlay at bottom of image - adjusted for illustration style */}
+                            <div className="relative w-full max-w-[420px] md:max-w-[500px] lg:max-w-[540px] aspect-[680/520]">
+                                <GroceryHeroCharacter />
                                 <div className="absolute inset-x-0 bottom-[-20px] h-1/3 rounded-full opacity-40 blur-2xl" style={{ background: 'radial-gradient(circle, #34d399, transparent)' }} />
                             </div>
 
