@@ -1,7 +1,7 @@
 // components/ui/GroceryHeroCharacter.js
-export default function GroceryHeroCharacter() {
+export default function GroceryHeroCharacter({ background = false }) {
     return (
-        <div className="relative w-full h-full flex items-center justify-center">
+        <div className={background ? "absolute inset-0 w-full h-full" : "relative w-full h-full flex items-center justify-center"}>
             <style>{`
                 /* Running cycle (brisk joyful jog towards viewer) */
                 @keyframes bodySprint {
@@ -117,12 +117,12 @@ export default function GroceryHeroCharacter() {
                 .sc-float-2 { animation: floatProduce 3.9s ease-in-out infinite -1.4s; transform-origin: 500px 215px; }
             `}</style>
 
-            <div className="relative w-full h-full flex flex-col rounded-2xl overflow-hidden border border-[#D8D1C2] bg-[#FAF8F3] shadow-[0_20px_50px_-28px_rgba(0,59,74,0.28)]">
+            <div className={background ? "relative w-full h-full" : "relative w-full h-full flex flex-col rounded-xl overflow-hidden border border-[#D8D1C2] bg-[#FAF8F3] shadow-[0_12px_30px_-22px_rgba(0,59,74,0.45)]"}>
                 <svg
                     viewBox="0 0 680 500"
                     xmlns="http://www.w3.org/2000/svg"
                     preserveAspectRatio="xMidYMid slice"
-                    className="w-full min-h-0 flex-1 block"
+                    className={background ? "w-full h-full block" : "w-full min-h-0 flex-1 block"}
                     role="img"
                     aria-label="Illustration of a cheerful shopper jogging along a sunny neighborhood path with fresh Baksho groceries"
                 >
@@ -376,14 +376,19 @@ export default function GroceryHeroCharacter() {
                     </g>
                 </svg>
 
-                {/* Minimal Editorial Caption Bar */}
-                <div className="flex items-center justify-between px-4 py-2.5 bg-[#FAF8F3] border-t border-[#E6E1D6] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#525E61]">
-                    <span className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#2F6F4E]" />
-                        Market to Doorstep
-                    </span>
-                    <span className="text-[#003B4A]">Baksho Fresh Route</span>
-                </div>
+                {/* Minimal Editorial Caption Bar (framed mode only) */}
+                {!background && (
+                    <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#FAF8F3] border-t border-[#E6E1D6] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6B7679]">
+                        <span className="flex items-center gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#2F6F4E] ring-2 ring-[#2F6F4E]/15" />
+                            <span>Market to Doorstep</span>
+                        </span>
+                        <span className="flex items-center gap-2 text-[#003B4A]">
+                            <span className="hidden sm:block h-px w-5 bg-[#C85A32]/50" aria-hidden="true" />
+                            <span>Baksho Fresh Route</span>
+                        </span>
+                    </div>
+                )}
             </div>
         </div>
     );

@@ -30,17 +30,29 @@ export default function HeroBanner({ content }) {
 
     return (
         <section className="relative bg-[#FAF8F3] border-b border-[#E6E1D6] overflow-hidden">
-            {/* Subtle architectural grid accent on right edge only */}
+            {/* Animated Baksho scene as the hero background */}
+            <div className="absolute inset-0 z-0 opacity-30 lg:opacity-100" aria-hidden="true">
+                <GroceryHeroCharacter background />
+            </div>
+            {/* Quiet route caption, now a section detail rather than a card strip */}
+            <div className="pointer-events-none absolute bottom-4 right-5 z-[2] hidden items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#003B4A]/70 sm:flex">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2F6F4E]" />
+                Market to Doorstep · Baksho Fresh Route
+            </div>
+            {/* Linen scrim: keeps the copy legible where it meets the scene */}
             <div
                 aria-hidden="true"
-                className="hidden lg:block absolute inset-y-0 right-0 w-[44%] border-l border-[#E6E1D6]/70 bg-[#F4F0E6]/60 pointer-events-none"
+                className="pointer-events-none absolute inset-0 z-[1]"
+                style={{
+                    background: 'linear-gradient(90deg, #FAF8F3 0%, #FAF8F3 22%, rgba(250,248,243,0.92) 38%, rgba(250,248,243,0) 58%)',
+                }}
             />
 
             <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 md:py-16 lg:py-20 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
 
                     {/* ── Left Column ── */}
-                    <div className="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1 animate-fade-in-up">
+                    <div className="lg:col-span-6 flex flex-col justify-center order-2 lg:order-1 animate-fade-in-up">
 
                         {/* Editorial eyebrow */}
                         <div className="flex items-center gap-3 mb-6">
@@ -131,13 +143,6 @@ export default function HeroBanner({ content }) {
                         </div>
                     </div>
 
-                    {/* ── Right Column — Hero Artwork ── */}
-                    <div className="lg:col-span-5 relative flex items-center justify-center order-1 lg:order-2 animate-fade-in">
-                        {/* Explicit box ratio: 680x500 scene + caption strip. */}
-                        <div className="relative w-full max-w-[400px] sm:max-w-[460px] lg:max-w-none aspect-[680/556]">
-                            <GroceryHeroCharacter />
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
