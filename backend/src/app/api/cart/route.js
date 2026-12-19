@@ -107,14 +107,22 @@ export const PATCH = withAuth(async function PATCH(req) {
         }
 
         if (quantity <= 0) {
-            await prisma.cartItem.delete({ where: { id: itemId } })
+            const deleted = await prisma.cartItem.deleteMany({
+                where: { id: itemId, cart: { userId: session.user.id } }
+            })
+            if (deleted.count === 0) {
+                return NextResponse.json({ error: "Cart item not found" }, { status: 404 })
+            }
             return NextResponse.json({ message: "Item removed from cart" })
         }
 
-        await prisma.cartItem.update({
-            where: { id: itemId },
+        const updated = await prisma.cartItem.updateMany({
+            where: { id: itemId, cart: { userId: session.user.id } },
             data: { quantity }
         })
+        if (updated.count === 0) {
+            return NextResponse.json({ error: "Cart item not found" }, { status: 404 })
+        }
 
         return NextResponse.json({ message: "Cart updated" })
     } catch (error) {
@@ -138,7 +146,12 @@ export const DELETE = withAuth(async function DELETE(req) {
         }
 
         if (itemId) {
-            await prisma.cartItem.delete({ where: { id: itemId } })
+            const deleted = await prisma.cartItem.deleteMany({
+                where: { id: itemId, cartId: cart.id }
+            })
+            if (deleted.count === 0) {
+                return NextResponse.json({ error: "Cart item not found" }, { status: 404 })
+            }
             return NextResponse.json({ message: "Item removed" })
         }
 

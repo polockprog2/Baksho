@@ -3,10 +3,14 @@ const next = require("next");
 const { Server } = require("socket.io");
 const { PrismaClient } = require("@prisma/client");
 
-const prisma = new PrismaClient();
+const globalForPrisma = global;
+const prisma = globalForPrisma.prisma || new PrismaClient();
+if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+
 const dev = process.env.NODE_ENV !== "production";
-const hostname = "localhost";
-const port = 3001;
+const hostname = process.env.HOSTNAME || "localhost";
+const port = parseInt(process.env.PORT || "3001", 10);
+const allowedOrigin = process.env.ALLOWED_ORIGIN || "http://localhost:3000";
 
 const app = next({ dev, hostname, port });
 const handler = app.getRequestHandler();
@@ -67,8 +71,9 @@ app.prepare().then(() => {
 
   const io = new Server(httpServer, {
     cors: {
-      origin: "*",
+      origin: allowedOrigin,
       methods: ["GET", "POST"],
+      credentials: true,
     },
   });
 
@@ -174,7 +179,11 @@ app.prepare().then(() => {
     });
 
     // ── 4. Admin sends a reply
-    socket.on("admin_send_reply", async ({ sessionId, text }) => {
+    socket.on("admin_send_reply", async ({ sessionId, text, token } = {}) => {
+      if (ADMIN_TOKEN && token !== ADMIN_TOKEN && !socket.rooms.has("admin_room")) {
+        socket.emit("auth_error", "Invalid admin token");
+        return;
+      }
       if (!sessionId || typeof text !== "string") return;
       const trimmed = text.trim();
       if (!trimmed || trimmed.length > MAX_MSG_LENGTH) return;
@@ -209,7 +218,7 @@ app.prepare().then(() => {
 
     // ── 5. Admin closes a session ─────────────────────────────────────────────
     socket.on("close_session", async ({ sessionId, token } = {}) => {
-      if (ADMIN_TOKEN && token !== ADMIN_TOKEN) {
+      if (ADMIN_TOKEN && token !== ADMIN_TOKEN && !socket.rooms.has("admin_room")) {
         socket.emit("auth_error", "Invalid admin token");
         return;
       }

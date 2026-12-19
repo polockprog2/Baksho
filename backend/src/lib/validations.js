@@ -59,7 +59,7 @@ export const updateUserSchema = z.object({
 export const orderItemSchema = z.object({
     variantId: z.string().min(1, 'Variant ID is required'),
     quantity: z.number().int().positive(),
-    price: z.number().positive(),
+    price: z.number().positive().optional(),
 });
 
 export const deliveryAddressSchema = z.object({
@@ -72,11 +72,13 @@ export const deliveryAddressSchema = z.object({
 
 export const orderSchema = z.object({
     items: z.array(orderItemSchema).min(1, 'Order must have at least one item'),
-    subtotal: z.number().nonnegative(),
-    tax: z.number().nonnegative(),
-    deliveryFee: z.number().nonnegative(),
-    total: z.number().positive(),
-    paymentMethod: z.string(),
+    subtotal: z.number().nonnegative().optional(),
+    tax: z.number().nonnegative().optional(),
+    deliveryFee: z.number().nonnegative().optional(),
+    total: z.number().positive().optional(),
+    paymentMethod: z.string().min(1, 'Payment method is required'),
+    couponId: z.string().nullable().optional(),
+    couponDiscount: z.number().nonnegative().optional(),
     deliveryAddressId: z.string().optional(),
     deliveryAddress: deliveryAddressSchema.optional(),
 }).refine(
