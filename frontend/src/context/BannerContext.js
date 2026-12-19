@@ -1,9 +1,8 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect } from 'react';
+import { API_BASE_URL } from '@/config/api';
 // import { initialBanners } from '@/data/banners'; // Removed static data dependency
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
 const BannerContext = createContext();
 
 export function BannerProvider({ children }) {

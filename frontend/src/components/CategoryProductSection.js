@@ -74,26 +74,26 @@ export default function CategoryProductSection({ category, title, viewAllLink, l
     return (
         <section className="relative py-24 bg-white overflow-hidden first:pt-12">
             {/* Background Decorations */}
-            <div className="absolute top-1/2 -right-24 w-64 h-64 bg-green-50/50 rounded-full blur-3xl -z-10"></div>
-            <div className="absolute bottom-0 -left-12 w-48 h-48 bg-emerald-50/30 rounded-full blur-2xl -z-10"></div>
+            <div className="absolute top-1/2 -right-24 w-64 h-64 bg-[#2F6F4E]/[0.06] rounded-full blur-3xl -z-10"></div>
+            <div className="absolute bottom-0 -left-12 w-48 h-48 bg-[#C85A32]/[0.05] rounded-full blur-2xl -z-10"></div>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 {/* Section Header */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                     <div className="space-y-4">
                         <div className="flex items-center gap-3">
-                            <div className="w-2 h-10 bg-gradient-to-b from-green-500 to-emerald-600 rounded-full shadow-lg shadow-green-500/20"></div>
-                            <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">
+                            <span className="h-px w-6 bg-[#003B4A]" />
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-[#142024] tracking-[-0.03em] leading-[1.08]">
                                 {title || category.name}
                             </h2>
                         </div>
-                        <div className="h-1 w-24 bg-gradient-to-r from-green-500 to-transparent rounded-full"></div>
+                        <div className="h-px w-20 bg-[#C85A32]/60"></div>
                     </div>
 
                     <div className="flex items-center gap-6">
                         <Link
                             href={viewAllLink || `/products?category=${category.slug}`}
-                            className="text-sm font-black text-green-600 hover:text-green-700 transition-all uppercase tracking-widest hidden sm:block border-b-2 border-transparent hover:border-green-600 pb-1"
+                            className="text-xs font-bold text-[#003B4A] uppercase tracking-[0.16em] hidden sm:block border-b border-[#003B4A]/30 hover:border-[#003B4A] pb-1 transition-colors"
                         >
                             Explore All
                         </Link>
@@ -102,8 +102,8 @@ export default function CategoryProductSection({ category, title, viewAllLink, l
                             <button
                                 onClick={scrollPrev}
                                 disabled={!canScrollPrev}
-                                className={`w-12 h-12 rounded-full border border-gray-100 flex items-center justify-center transition-all bg-white/80 backdrop-blur-sm shadow-sm ${canScrollPrev
-                                    ? 'hover:bg-green-600 hover:text-white hover:border-green-600 hover:shadow-xl hover:scale-110 active:scale-90'
+                                className={`w-11 h-11 rounded-xl border border-[#E6E1D6] flex items-center justify-center transition-colors bg-white text-[#003B4A] ${canScrollPrev
+                                    ? 'hover:bg-[#003B4A] hover:text-white hover:border-[#003B4A]'
                                     : 'opacity-30 cursor-not-allowed'
                                     }`}
                                 aria-label="Scroll left"
@@ -113,8 +113,8 @@ export default function CategoryProductSection({ category, title, viewAllLink, l
                             <button
                                 onClick={scrollNext}
                                 disabled={!canScrollNext}
-                                className={`w-12 h-12 rounded-full border border-gray-100 flex items-center justify-center transition-all bg-white/80 backdrop-blur-sm shadow-sm ${canScrollNext
-                                    ? 'hover:bg-green-600 hover:text-white hover:border-green-600 hover:shadow-xl hover:scale-110 active:scale-90'
+                                className={`w-11 h-11 rounded-xl border border-[#E6E1D6] flex items-center justify-center transition-colors bg-white text-[#003B4A] ${canScrollNext
+                                    ? 'hover:bg-[#003B4A] hover:text-white hover:border-[#003B4A]'
                                     : 'opacity-30 cursor-not-allowed'
                                     }`}
                                 aria-label="Scroll right"
@@ -152,7 +152,7 @@ export default function CategoryProductSection({ category, title, viewAllLink, l
                 <div className="mt-8 sm:hidden px-2">
                     <Link
                         href={viewAllLink || `/products?category=${category.slug}`}
-                        className="flex items-center justify-center w-full py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-sm font-black text-white rounded-2xl hover:shadow-lg transition-all uppercase tracking-widest active:scale-[0.98]"
+                        className="flex items-center justify-center w-full py-3.5 bg-[#003B4A] text-[#FAF8F3] rounded-xl text-xs font-bold uppercase tracking-[0.16em] hover:bg-[#002B36] transition-colors"
                     >
                         View More {category.name}
                     </Link>

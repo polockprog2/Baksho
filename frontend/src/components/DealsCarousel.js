@@ -55,7 +55,7 @@ export default function DealsCarousel({ products, badgeType = 'sale', isLoading 
             <div className={`absolute left-0 top-1/2 -translate-y-1/2 z-30 transition-all duration-500 pointer-events-none ${canScrollPrev ? 'opacity-100 -translate-x-6' : 'opacity-0 translate-x-0'}`}>
                 <button
                     onClick={scrollPrev}
-                    className="w-14 h-14 rounded-full bg-white/80 backdrop-blur-xl border border-white/50 shadow-2xl flex items-center justify-center text-gray-900 pointer-events-auto hover:bg-white hover:scale-110 active:scale-95 transition-all group/arrow"
+                    className="w-14 h-14 rounded-xl bg-white/90 backdrop-blur border border-[#E6E1D6] shadow-sm flex items-center justify-center text-[#003B4A] pointer-events-auto hover:bg-[#003B4A] hover:text-white hover:border-[#003B4A] transition-all group/arrow"
                     aria-label="Scroll left"
                 >
                     <svg className="w-6 h-6 group-hover/arrow:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -67,7 +67,7 @@ export default function DealsCarousel({ products, badgeType = 'sale', isLoading 
             <div className={`absolute right-0 top-1/2 -translate-y-1/2 z-30 transition-all duration-500 pointer-events-none ${canScrollNext ? 'opacity-100 translate-x-6' : 'opacity-0 translate-x-0'}`}>
                 <button
                     onClick={scrollNext}
-                    className="w-14 h-14 rounded-full bg-white/80 backdrop-blur-xl border border-white/50 shadow-2xl flex items-center justify-center text-gray-900 pointer-events-auto hover:bg-white hover:scale-110 active:scale-95 transition-all group/arrow"
+                    className="w-14 h-14 rounded-xl bg-white/90 backdrop-blur border border-[#E6E1D6] shadow-sm flex items-center justify-center text-[#003B4A] pointer-events-auto hover:bg-[#003B4A] hover:text-white hover:border-[#003B4A] transition-all group/arrow"
                     aria-label="Scroll right"
                 >
                     <svg className="w-6 h-6 group-hover/arrow:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -77,8 +77,8 @@ export default function DealsCarousel({ products, badgeType = 'sale', isLoading 
             </div>
 
             {/* Edge Shadow Overlays */}
-            <div className={`absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white to-transparent z-20 pointer-events-none transition-opacity duration-500 ${canScrollPrev ? 'opacity-100' : 'opacity-0'}`} />
-            <div className={`absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white to-transparent z-20 pointer-events-none transition-opacity duration-500 ${canScrollNext ? 'opacity-100' : 'opacity-0'}`} />
+            <div className={`absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#FAF8F3] to-transparent z-20 pointer-events-none transition-opacity duration-500 ${canScrollPrev ? 'opacity-100' : 'opacity-0'}`} />
+            <div className={`absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#FAF8F3] to-transparent z-20 pointer-events-none transition-opacity duration-500 ${canScrollNext ? 'opacity-100' : 'opacity-0'}`} />
 
             {/* Embla Viewport */}
             <div ref={emblaRef} className="overflow-hidden cursor-grab active:cursor-grabbing pb-3 pt-4 px-2">
@@ -100,9 +100,9 @@ export default function DealsCarousel({ products, badgeType = 'sale', isLoading 
             </div>
 
             {/* Progress Bar */}
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-gray-100 rounded-full overflow-hidden">
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-[#E6E1D6] rounded-full overflow-hidden">
                 <div
-                    className="h-full bg-gradient-to-r from-green-500 to-emerald-500 transition-all duration-200"
+                    className="h-full bg-gradient-to-r from-[#003B4A] to-[#2F6F4E] transition-all duration-200"
                     style={{ width: `${scrollProgress}%` }}
                 />
             </div>

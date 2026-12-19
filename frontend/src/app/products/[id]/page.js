@@ -12,6 +12,7 @@ import ReviewForm from '@/components/ReviewForm';
 import { useCart } from '@/context/CartContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/data/translations';
+import { API_BASE_URL } from '@/config/api';
 import { getProductById } from '@/api/product.api';
 import { formatPrice } from '@/utils/helpers';
 
@@ -41,7 +42,7 @@ export default function ProductDetailPage() {
                         setSelectedVariant(product.variants[0]);
                     }
                     // Fetch related products
-                    const allProducts = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'}/products?limit=100`)
+                    const allProducts = await fetch(`${API_BASE_URL}/products?limit=100`)
                         .then(r => r.json())
                         .then(res => res.data || res)
                         .catch(() => []);

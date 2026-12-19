@@ -54,7 +54,7 @@ export default function ProductCard({ product, badgeType = null }) {
     };
 
     const mainVariant = product.variants?.[0] || {};
-    const PLACEHOLDER_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect fill='%23f0fdf4' width='400' height='400'/%3E%3Ctext x='50%25' y='45%25' dominant-baseline='middle' text-anchor='middle' font-size='64'%3E🛒%3C/text%3E%3Ctext x='50%25' y='60%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui' font-size='14' fill='%2386efac'%3ENo Image%3C/text%3E%3C/svg%3E";
+    const PLACEHOLDER_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect fill='%23F4F0E6' width='400' height='400'/%3E%3Ctext x='50%25' y='45%25' dominant-baseline='middle' text-anchor='middle' font-size='64'%3E🛒%3C/text%3E%3Ctext x='50%25' y='60%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui' font-size='14' fill='%23003B4A'%3ENo Image%3C/text%3E%3C/svg%3E";
     const mainImage = product.images?.[0]?.imageUrl || product.image || PLACEHOLDER_IMG;
 
     const price = mainVariant.price || 0;
@@ -65,13 +65,13 @@ export default function ProductCard({ product, badgeType = null }) {
     // Determine badge - Jamoona style badges are simple rectangles
     const getBadge = () => {
         if (badgeType === 'weekly-deal') {
-            return { text: t.cat_weekly_deals, className: 'bg-red-600' };
+            return { text: t.cat_weekly_deals, className: 'bg-[#C85A32]' };
         }
         if (badgeType === 'value-deal' || discount >= 20) {
-            return { text: t.cat_value_deals, className: 'bg-amber-500' };
+            return { text: t.cat_value_deals, className: 'bg-[#E6B84C] text-[#142024]' };
         }
         if (discount > 0) {
-            return { text: `–${discount}%`, className: 'bg-green-600' };
+            return { text: `–${discount}%`, className: 'bg-[#2F6F4E]' };
         }
         return null;
     };
@@ -81,7 +81,7 @@ export default function ProductCard({ product, badgeType = null }) {
     const [imgSrc, setImgSrc] = useState(mainImage);
 
     return (
-        <div className="group bg-white rounded-xl border border-gray-100 hover:border-green-200 transition-all duration-300 flex flex-col h-full overflow-hidden hover:shadow-lg">
+        <div className="group bg-white rounded-xl border border-[#E6E1D6] hover:border-[#2F6F4E]/40 transition-all duration-300 flex flex-col h-full overflow-hidden hover:shadow-[0_14px_34px_-26px_rgba(0,59,74,0.45)]">
             {/* Image Section */}
             <div className="relative">
                 <Link href={`/products/${product.id}`} className="block relative aspect-square p-4 bg-white overflow-hidden">
@@ -127,15 +127,15 @@ export default function ProductCard({ product, badgeType = null }) {
             </div>
 
             {/* Info Section */}
-            <div className="p-4 flex flex-col flex-grow border-t border-gray-50">
+            <div className="p-4 flex flex-col flex-grow border-t border-[#EFECE4]">
                 <div className="mb-1">
-                    <span className="text-[11px] text-gray-400 font-medium uppercase tracking-tight">
+                    <span className="text-[11px] text-[#8A9699] font-medium uppercase tracking-tight">
                         {mainVariant.name || 'Default'}
                     </span>
                 </div>
 
                 <Link href={`/products/${product.id}`} className="mb-2 block">
-                    <h3 className="text-sm font-semibold text-gray-800 line-clamp-2 leading-snug group-hover:text-green-600 transition-colors h-10">
+                    <h3 className="text-sm font-semibold text-[#142024] line-clamp-2 leading-snug group-hover:text-[#003B4A] transition-colors h-10">
                         {product.name}
                     </h3>
                 </Link>
@@ -144,23 +144,23 @@ export default function ProductCard({ product, badgeType = null }) {
                 <div className="flex items-center gap-1 mb-3">
                     <div className="flex">
                         {[...Array(5)].map((_, i) => (
-                            <svg key={i} className={`w-3 h-3 ${i < Math.floor(product.rating || 4.5) ? 'text-amber-400 fill-current' : 'text-gray-200'}`} viewBox="0 0 20 20">
+                            <svg key={i} className={`w-3 h-3 ${i < Math.floor(product.rating || 4.5) ? 'text-[#E6B84C] fill-current' : 'text-[#E0DBD0] fill-current'}`} viewBox="0 0 20 20">
                                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                             </svg>
                         ))}
                     </div>
-                    <span className="text-[10px] text-gray-400">({product.reviewsCount || 0})</span>
+                    <span className="text-[10px] text-[#8A9699]">({product.reviewsCount || 0})</span>
                 </div>
 
                 {/* Price & Add To Cart */}
                 <div className="mt-auto flex items-end justify-between">
                     <div>
                         {discount > 0 && (
-                            <div className="text-[10px] text-gray-400 line-through font-medium">
+                            <div className="text-[10px] text-[#8A9699] line-through font-medium">
                                 {formatPrice(originalPrice)}
                             </div>
                         )}
-                        <div className="text-lg font-bold text-gray-900 leading-none">
+                        <div className="text-lg font-extrabold text-[#142024] tracking-[-0.02em] leading-none">
                             {formatPrice(price)}
                         </div>
                     </div>
@@ -169,9 +169,9 @@ export default function ProductCard({ product, badgeType = null }) {
                         <button
                             onClick={handleAddToCart}
                             disabled={isAdding}
-                            className={`w-9 h-9 flex items-center justify-center rounded-lg shadow-sm border transition-all duration-300 ${isAdding
-                                ? 'bg-green-600 border-green-600 text-white'
-                                : 'bg-white border-gray-200 text-green-600 hover:bg-green-600 hover:border-green-600 hover:text-white'
+                            className={`w-9 h-9 flex items-center justify-center rounded-lg border transition-all duration-300 ${isAdding
+                                ? 'bg-[#2F6F4E] border-[#2F6F4E] text-white'
+                                : 'bg-white border-[#E6E1D6] text-[#003B4A] hover:bg-[#003B4A] hover:border-[#003B4A] hover:text-white'
                                 }`}
                             aria-label="Add to cart"
                         >

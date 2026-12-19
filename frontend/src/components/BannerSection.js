@@ -123,9 +123,9 @@ export default function BannerSection() {
             >
                 {/* Main Slider Container */}
                 <div
-                    className="relative h-[420px] sm:h-[480px] md:h-[560px] lg:h-[600px] rounded-3xl md:rounded-[2.5rem] overflow-hidden bg-gray-900"
+                    className="relative h-[420px] sm:h-[480px] md:h-[560px] lg:h-[600px] rounded-2xl border border-[#D8D1C2] overflow-hidden bg-[#003B4A]"
                     style={{
-                        boxShadow: '0 40px 80px -20px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.05) inset',
+                        boxShadow: '0 26px 60px -34px rgba(0,59,74,0.55), inset 0 0 0 1px rgba(255,255,255,0.06)',
                     }}
                 >
                     {/* === CROSSFADE SLIDES === */}
@@ -190,8 +190,8 @@ export default function BannerSection() {
                                             <div className="mb-6 md:mb-8">
                                                 <span className="inline-flex items-center gap-2.5 px-4 py-2 bg-white/10 backdrop-blur-xl text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] rounded-full border border-white/15">
                                                     <span className="relative flex h-2 w-2">
-                                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E6B84C] opacity-75" />
+                                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C85A32]" />
                                                     </span>
                                                     {banner.type === 'weekly-sale' ? t.weekly_special : t.featured_offer}
                                                 </span>
@@ -234,7 +234,7 @@ export default function BannerSection() {
                                                     transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.9s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.9s',
                                                 }}
                                             >
-                                                <span className="group/btn relative inline-flex items-center gap-3 px-8 sm:px-10 md:px-12 py-3.5 sm:py-4 md:py-5 bg-emerald-600 text-white rounded-full font-bold text-xs sm:text-sm uppercase tracking-[0.15em] shadow-2xl shadow-emerald-900/30 hover:bg-emerald-500 transition-all duration-400 hover:scale-105 active:scale-95 overflow-hidden">
+                                                <span className="group/btn relative inline-flex items-center gap-3 px-8 sm:px-10 md:px-12 py-3.5 sm:py-4 md:py-5 bg-[#C85A32] text-white rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.15em] shadow-lg shadow-[#C85A32]/20 hover:bg-[#A94725] transition-colors duration-300 overflow-hidden">
                                                     <span className="relative z-10 flex items-center gap-2">
                                                         {t.shop_now}
                                                         <svg className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -257,7 +257,7 @@ export default function BannerSection() {
                             {/* Progress bar */}
                             <div className="h-[3px] bg-white/10">
                                 <div
-                                    className="h-full bg-gradient-to-r from-emerald-400 to-green-400 transition-none"
+                                    className="h-full bg-gradient-to-r from-[#C85A32] to-[#E6B84C] transition-none"
                                     style={{ width: `${progress}%` }}
                                 />
                             </div>
@@ -282,7 +282,7 @@ export default function BannerSection() {
                                             aria-label={`Go to slide ${index + 1}`}
                                             className={`transition-all duration-500 rounded-full ${
                                                 currentIndex === index
-                                                    ? 'w-8 h-2 bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.5)]'
+                                                    ? 'w-8 h-2 bg-[#C85A32] shadow-[0_0_12px_rgba(200,90,50,0.45)]'
                                                     : 'w-2 h-2 bg-white/30 hover:bg-white/60'
                                             }`}
                                         />
@@ -340,8 +340,8 @@ export default function BannerSection() {
                 </div>
 
                 {/* Background Decorative Glow */}
-                <div className="absolute -left-20 top-1/4 w-80 h-80 bg-emerald-500/8 rounded-full blur-[100px] -z-10 animate-pulse pointer-events-none" />
-                <div className="absolute -right-20 bottom-1/4 w-80 h-80 bg-green-500/8 rounded-full blur-[100px] -z-10 animate-pulse pointer-events-none" style={{ animationDelay: '3s' }} />
+                <div className="absolute -left-20 top-1/4 w-80 h-80 bg-[#2F6F4E]/10 rounded-full blur-[100px] -z-10 animate-pulse pointer-events-none" />
+                <div className="absolute -right-20 bottom-1/4 w-80 h-80 bg-[#C85A32]/[0.08] rounded-full blur-[100px] -z-10 animate-pulse pointer-events-none" style={{ animationDelay: '3s' }} />
             </div>
         </section>
     );

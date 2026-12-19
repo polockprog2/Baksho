@@ -5,8 +5,7 @@ import Link from 'next/link';
 import CategoryCard from '@/components/CategoryCard';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/data/translations';
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
+import { API_BASE_URL } from '@/config/api';
 
 export default function CategoriesPage() {
     const { language } = useLanguage();

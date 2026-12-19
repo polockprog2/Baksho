@@ -14,7 +14,7 @@ export default function CategoryCard({ category }) {
 
     return (
         <Link href={`/products?category=${category.slug}`}>
-            <div className="relative aspect-[4/5] h-full cursor-pointer rounded-2xl overflow-hidden group border border-gray-100 hover:border-teal-300 transform hover:-translate-y-1 hover:scale-[1.02] active:scale-95 transition-all duration-500 shadow-sm hover:shadow-2xl">
+            <div className="relative aspect-[4/5] h-full cursor-pointer rounded-xl overflow-hidden group border border-[#E6E1D6] hover:border-[#2F6F4E]/50 transition-all duration-500 hover:shadow-[0_16px_38px_-26px_rgba(0,59,74,0.5)]">
                 {/* Background Image */}
                 {imgSrc ? (
                     <Image
@@ -25,7 +25,7 @@ export default function CategoryCard({ category }) {
                         onError={() => setImgSrc(null)}
                     />
                 ) : (
-                    <div className="absolute inset-0 bg-gradient-to-br from-green-100 to-emerald-200 flex items-center justify-center text-8xl group-hover:scale-110 transition-transform duration-700">
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#F4F0E6] to-[#D8D1C2] flex items-center justify-center text-8xl text-[#003B4A]/30 group-hover:scale-105 transition-transform duration-700">
                         {category.icon}
                     </div>
                 )}
@@ -41,7 +41,7 @@ export default function CategoryCard({ category }) {
                             {category.name}
                         </h3>
                         <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                            <span className="text-xs font-bold text-teal-200 uppercase tracking-widest flex items-center gap-1 group/btn">
+                            <span className="text-xs font-bold text-[#F6D58E] uppercase tracking-widest flex items-center gap-1 group/btn">
                                 Explore
                                 <svg className="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -53,7 +53,7 @@ export default function CategoryCard({ category }) {
 
                 {/* NEW Badge */}
                 {isNew && (
-                    <div className="absolute top-3 right-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-3 py-1 rounded-full text-xs font-black shadow-lg">
+                    <div className="absolute top-3 right-3 bg-[#C85A32] text-white px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-[0.14em] shadow-sm">
                         NEW
                     </div>
                 )}

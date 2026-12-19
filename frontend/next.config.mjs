@@ -24,8 +24,16 @@ const nextConfig = {
     optimizePackageImports: ['recharts', 'lucide-react', 'framer-motion'],
   },
   async rewrites() {
-    let backendUrl = process.env.NEXT_PUBLIC_API_URL?.replace('/api', '') || 'http://localhost:3001';
-    
+    const configuredBackend = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '');
+    let backendUrl = process.env.BACKEND_URL || configuredBackend || 'http://localhost:3001';
+
+    if (process.env.NODE_ENV === 'production' && !process.env.BACKEND_URL && !configuredBackend) {
+      console.warn(
+        '[next.config] BACKEND_URL is missing in production. Set it to the deployed backend origin ' +
+        '(e.g. https://baksho-backend.onrender.com) or /api rewrites will target localhost and fail.'
+      );
+    }
+
     // Sanitize backendUrl to ensure it starts with http:// or https:// (defaulting to https:// if missing)
     if (backendUrl && !backendUrl.startsWith('http://') && !backendUrl.startsWith('https://') && !backendUrl.startsWith('/')) {
       backendUrl = `https://${backendUrl}`;
