@@ -16,10 +16,12 @@ function resolveApiUrl() {
 
     if (process.env.NODE_ENV === 'production') {
         if (typeof window === 'undefined') {
-            if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}/api`;
+            // VERCEL_URL is a preview deployment URL and may be behind
+            // Deployment Protection, so prefer the public production domain.
             if (process.env.NEXT_PUBLIC_SITE_URL) {
                 return `${process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')}/api`;
             }
+            if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}/api`;
             return 'http://localhost:3000/api';
         }
         return '/api';
