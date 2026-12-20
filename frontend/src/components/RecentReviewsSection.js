@@ -32,7 +32,7 @@ export default function RecentReviewsSection({ reviews }) {
                                 Verified Notes
                             </span>
                         </div>
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-[#142024] tracking-[-0.03em]">
+                        <h2 className="text-2xl sm:text-4xl font-extrabold text-[#142024] tracking-[-0.03em]">
                             What Our Customers Say
                         </h2>
                     </div>

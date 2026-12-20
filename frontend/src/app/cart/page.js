@@ -46,7 +46,7 @@ export default function CartPage() {
     return (
         <div className="min-h-screen bg-[#F9F7F2] py-12">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h1 className="text-4xl font-black text-[#003B4A] mb-10">{t.shopping_cart}</h1>
+                <h1 className="text-2xl sm:text-4xl font-black text-[#003B4A] mb-10">{t.shopping_cart}</h1>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                     {/* Cart Items */}
@@ -58,7 +58,7 @@ export default function CartPage() {
 
                     {/* Order Summary */}
                     <div className="lg:col-span-1">
-                        <div className="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 sticky top-28 border border-gray-100">
+                        <div className="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-6 sm:p-8 lg:sticky lg:top-32 border border-gray-100">
                             <h2 className="text-2xl font-black text-[#003B4A] mb-8">{t.order_summary}</h2>
 
                             <div className="space-y-5 mb-8">

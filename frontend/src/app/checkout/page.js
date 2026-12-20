@@ -128,7 +128,7 @@ export default function CheckoutPage() {
     return (
         <div className="min-h-screen bg-[#F9F7F2] py-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h1 className="text-4xl md:text-5xl font-black text-[#003B4A] mb-12 uppercase tracking-tight">{t.checkout}</h1>
+                <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#003B4A] mb-12 uppercase tracking-tight">{t.checkout}</h1>
 
                 <form onSubmit={handleSubmit}>
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
@@ -148,7 +148,7 @@ export default function CheckoutPage() {
                                             onChange={handleChange}
                                             className={`w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#003B4A]/20 text-[#003B4A] font-bold ${errors.firstName ? 'ring-2 ring-red-500/20' : ''}`}
                                         />
-                                        {errors.firstName && <p className="text-red-500 text-[10px] font-black uppercase tracking-widest mt-1 ml-1">{errors.firstName}</p>}
+                                        {errors.firstName && <p className="text-red-500 text-[11px] sm:text-xs font-black uppercase tracking-widest mt-1 ml-1">{errors.firstName}</p>}
                                     </div>
 
                                     <div className="space-y-2">
@@ -160,7 +160,7 @@ export default function CheckoutPage() {
                                             onChange={handleChange}
                                             className={`w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#003B4A]/20 text-[#003B4A] font-bold ${errors.lastName ? 'ring-2 ring-red-500/20' : ''}`}
                                         />
-                                        {errors.lastName && <p className="text-red-500 text-[10px] font-black uppercase tracking-widest mt-1 ml-1">{errors.lastName}</p>}
+                                        {errors.lastName && <p className="text-red-500 text-[11px] sm:text-xs font-black uppercase tracking-widest mt-1 ml-1">{errors.lastName}</p>}
                                     </div>
 
                                     <div className="space-y-2">
@@ -172,7 +172,7 @@ export default function CheckoutPage() {
                                             onChange={handleChange}
                                             className={`w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#003B4A]/20 text-[#003B4A] font-bold ${errors.email ? 'ring-2 ring-red-500/20' : ''}`}
                                         />
-                                        {errors.email && <p className="text-red-500 text-[10px] font-black uppercase tracking-widest mt-1 ml-1">{errors.email}</p>}
+                                        {errors.email && <p className="text-red-500 text-[11px] sm:text-xs font-black uppercase tracking-widest mt-1 ml-1">{errors.email}</p>}
                                     </div>
 
                                     <div className="space-y-2">
@@ -184,7 +184,7 @@ export default function CheckoutPage() {
                                             onChange={handleChange}
                                             className={`w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#003B4A]/20 text-[#003B4A] font-bold ${errors.phone ? 'ring-2 ring-red-500/20' : ''}`}
                                         />
-                                        {errors.phone && <p className="text-red-500 text-[10px] font-black uppercase tracking-widest mt-1 ml-1">{errors.phone}</p>}
+                                        {errors.phone && <p className="text-red-500 text-[11px] sm:text-xs font-black uppercase tracking-widest mt-1 ml-1">{errors.phone}</p>}
                                     </div>
                                 </div>
                             </div>
@@ -203,7 +203,7 @@ export default function CheckoutPage() {
                                             onChange={handleChange}
                                             className={`w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#003B4A]/20 text-[#003B4A] font-bold ${errors.street ? 'ring-2 ring-red-500/20' : ''}`}
                                         />
-                                        {errors.street && <p className="text-red-500 text-[10px] font-black uppercase tracking-widest mt-1 ml-1">{errors.street}</p>}
+                                        {errors.street && <p className="text-red-500 text-[11px] sm:text-xs font-black uppercase tracking-widest mt-1 ml-1">{errors.street}</p>}
                                     </div>
 
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -216,7 +216,7 @@ export default function CheckoutPage() {
                                                 onChange={handleChange}
                                                 className={`w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#003B4A]/20 text-[#003B4A] font-bold ${errors.city ? 'ring-2 ring-red-500/20' : ''}`}
                                             />
-                                            {errors.city && <p className="text-red-500 text-[10px] font-black uppercase tracking-widest mt-1 ml-1">{errors.city}</p>}
+                                            {errors.city && <p className="text-red-500 text-[11px] sm:text-xs font-black uppercase tracking-widest mt-1 ml-1">{errors.city}</p>}
                                         </div>
 
                                         <div className="space-y-2">
@@ -228,7 +228,7 @@ export default function CheckoutPage() {
                                                 onChange={handleChange}
                                                 className={`w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#003B4A]/20 text-[#003B4A] font-bold ${errors.state ? 'ring-2 ring-red-500/20' : ''}`}
                                             />
-                                            {errors.state && <p className="text-red-500 text-[10px] font-black uppercase tracking-widest mt-1 ml-1">{errors.state}</p>}
+                                            {errors.state && <p className="text-red-500 text-[11px] sm:text-xs font-black uppercase tracking-widest mt-1 ml-1">{errors.state}</p>}
                                         </div>
 
                                         <div className="space-y-2">
@@ -240,7 +240,7 @@ export default function CheckoutPage() {
                                                 onChange={handleChange}
                                                 className={`w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#003B4A]/20 text-[#003B4A] font-bold ${errors.zipCode ? 'ring-2 ring-red-500/20' : ''}`}
                                             />
-                                            {errors.zipCode && <p className="text-red-500 text-[10px] font-black uppercase tracking-widest mt-1 ml-1">{errors.zipCode}</p>}
+                                            {errors.zipCode && <p className="text-red-500 text-[11px] sm:text-xs font-black uppercase tracking-widest mt-1 ml-1">{errors.zipCode}</p>}
                                         </div>
                                     </div>
                                 </div>
@@ -292,40 +292,40 @@ export default function CheckoutPage() {
 
                         {/* Order Summary */}
                         <div className="lg:col-span-1">
-                            <div className="bg-white rounded-[2.5rem] shadow-[0_8px_40px_rgb(0,0,0,0.06)] p-8 md:p-10 sticky top-28 border border-gray-100">
+                            <div className="bg-white rounded-2xl md:rounded-[2.5rem] shadow-[0_8px_40px_rgb(0,0,0,0.06)] p-5 sm:p-8 md:p-10 lg:sticky lg:top-32 border border-gray-100">
                                 <h2 className="text-2xl font-black text-[#003B4A] mb-8 uppercase tracking-wider">{t.order_summary}</h2>
 
                                 <div className="space-y-4 mb-8">
                                     {cartItems.map((item, index) => (
-                                        <div key={item.variantId || item.id || index} className="flex justify-between items-start text-sm">
-                                            <span className="text-gray-500 font-bold">
+                                        <div key={item.variantId || item.id || index} className="flex justify-between items-start gap-3 text-sm">
+                                            <span className="text-gray-500 font-bold min-w-0 flex-1 break-words">
                                                 {item.name} <span className="text-[#003B4A]/20 mx-1">×</span> {item.quantity}
                                             </span>
-                                            <span className="font-black text-[#003B4A]">{formatPrice(item.price * item.quantity)}</span>
+                                            <span className="font-black text-[#003B4A] shrink-0 whitespace-nowrap text-right">{formatPrice(item.price * item.quantity)}</span>
                                         </div>
                                     ))}
                                 </div>
 
                                 <div className="border-t border-[#003B4A]/5 pt-8 space-y-4 mb-6">
-                                    <div className="flex justify-between text-gray-400 font-bold uppercase tracking-widest text-[10px]">
+                                    <div className="flex justify-between text-gray-400 font-bold uppercase tracking-widest text-[11px]">
                                         <span>{t.subtotal}</span>
                                         <span className="text-[#003B4A]">{formatPrice(getCartSubtotal())}</span>
                                     </div>
 
                                     {/* Coupon Discount */}
                                     {appliedCoupon && (
-                                        <div className="flex justify-between text-emerald-600 font-bold uppercase tracking-widest text-[10px]">
+                                        <div className="flex justify-between text-emerald-600 font-bold uppercase tracking-widest text-[11px]">
                                             <span>Coupon ({appliedCoupon.code})</span>
                                             <span>-{formatPrice(getCouponDiscount())}</span>
                                         </div>
                                     )}
 
-                                    <div className="flex justify-between text-gray-400 font-bold uppercase tracking-widest text-[10px]">
+                                    <div className="flex justify-between text-gray-400 font-bold uppercase tracking-widest text-[11px]">
                                         <span>{t.tax} (8%)</span>
                                         <span className="text-[#003B4A]">{formatPrice(getCartTax())}</span>
                                     </div>
 
-                                    <div className="flex justify-between text-gray-400 font-bold uppercase tracking-widest text-[10px]">
+                                    <div className="flex justify-between text-gray-400 font-bold uppercase tracking-widest text-[11px]">
                                         <span>{t.delivery_fee}</span>
                                         <span>
                                             {getDeliveryFee() === 0 ? (

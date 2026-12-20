@@ -81,10 +81,10 @@ export default function ProductCard({ product, badgeType = null }) {
     const [imgSrc, setImgSrc] = useState(mainImage);
 
     return (
-        <div className="group bg-white rounded-xl border border-[#E6E1D6] hover:border-[#2F6F4E]/40 transition-all duration-300 flex flex-col h-full overflow-hidden hover:shadow-[0_14px_34px_-26px_rgba(0,59,74,0.45)]">
+        <div className="group bg-white rounded-xl border border-[#E6E1D6] hover:border-[#2F6F4E]/40 transition-all duration-300 flex flex-col h-full overflow-hidden min-w-0 hover:shadow-[0_14px_34px_-26px_rgba(0,59,74,0.45)]">
             {/* Image Section */}
             <div className="relative">
-                <Link href={`/products/${product.id}`} className="block relative aspect-square p-4 bg-white overflow-hidden">
+                <Link href={`/products/${product.id}`} className="block relative aspect-square p-3 sm:p-4 bg-white overflow-hidden">
                     {badge && (
                         <div className={`absolute top-0 left-0 z-10 ${badge.className} text-white text-[10px] font-bold py-1 px-2 uppercase tracking-wider`}>
                             {badge.text}
@@ -114,9 +114,9 @@ export default function ProductCard({ product, badgeType = null }) {
                 {/* Wishlist Heart Button */}
                 <button
                     onClick={handleToggleWishlist}
-                    className={`absolute top-2 right-2 z-10 w-8 h-8 flex items-center justify-center rounded-full shadow-sm border transition-all duration-200 ${isInWishlist(product.id)
+                    className={`absolute top-2 right-2 z-10 w-10 h-10 flex items-center justify-center rounded-full shadow-sm border transition-all duration-200 ${isInWishlist(product.id)
                         ? 'bg-red-50 border-red-200 text-red-500'
-                        : 'bg-white border-gray-200 text-gray-300 hover:text-red-400 hover:border-red-200'
+                        : 'bg-white border-[#E6E1D6] text-gray-300 hover:text-red-400 hover:border-red-200'
                         }`}
                     aria-label={isInWishlist(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
                 >
@@ -127,7 +127,7 @@ export default function ProductCard({ product, badgeType = null }) {
             </div>
 
             {/* Info Section */}
-            <div className="p-4 flex flex-col flex-grow border-t border-[#EFECE4]">
+            <div className="p-3 sm:p-4 flex flex-col flex-grow border-t border-[#EFECE4] min-w-0">
                 <div className="mb-1">
                     <span className="text-[11px] text-[#8A9699] font-medium uppercase tracking-tight">
                         {mainVariant.name || 'Default'}
@@ -169,7 +169,7 @@ export default function ProductCard({ product, badgeType = null }) {
                         <button
                             onClick={handleAddToCart}
                             disabled={isAdding}
-                            className={`w-9 h-9 flex items-center justify-center rounded-lg border transition-all duration-300 ${isAdding
+                            className={`w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border transition-all duration-300 ${isAdding
                                 ? 'bg-[#2F6F4E] border-[#2F6F4E] text-white'
                                 : 'bg-white border-[#E6E1D6] text-[#003B4A] hover:bg-[#003B4A] hover:border-[#003B4A] hover:text-white'
                                 }`}

@@ -16,7 +16,7 @@ export default function SkeletonCard() {
     // Return empty placeholder with same dimensions for SSR to avoid layout shift
     // but without the flickering/mismatching style tags
     if (!mounted) {
-        return <div className="bg-white border-2 border-gray-100 rounded-2xl h-[400px] w-full p-4" />;
+        return <div className="bg-white border-2 border-gray-100 rounded-2xl h-[340px] sm:h-[400px] w-full p-3 sm:p-4" />;
     }
 
     return (

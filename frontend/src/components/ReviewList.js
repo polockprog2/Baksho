@@ -160,13 +160,13 @@ export default function ReviewList({ productId, refreshKey = 0 }) {
                     <button
                         onClick={() => setPage(p => Math.max(1, p - 1))}
                         disabled={page === 1}
-                        className="px-4 py-2 rounded-xl text-sm font-black uppercase tracking-widest disabled:opacity-30 bg-[#F9F7F2] text-[#003B4A] hover:bg-[#003B4A] hover:text-white transition-all"
+                        className="px-4 py-3 min-h-[44px] rounded-xl text-sm font-black uppercase tracking-widest disabled:opacity-30 bg-[#F9F7F2] text-[#003B4A] hover:bg-[#003B4A] hover:text-white transition-all"
                     >← Prev</button>
                     <span className="text-sm font-bold text-gray-400">{page} / {totalPages}</span>
                     <button
                         onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                         disabled={page === totalPages}
-                        className="px-4 py-2 rounded-xl text-sm font-black uppercase tracking-widest disabled:opacity-30 bg-[#F9F7F2] text-[#003B4A] hover:bg-[#003B4A] hover:text-white transition-all"
+                        className="px-4 py-3 min-h-[44px] rounded-xl text-sm font-black uppercase tracking-widest disabled:opacity-30 bg-[#F9F7F2] text-[#003B4A] hover:bg-[#003B4A] hover:text-white transition-all"
                     >Next →</button>
                 </div>
             )}

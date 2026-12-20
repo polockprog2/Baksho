@@ -195,8 +195,8 @@ export default function SupportChatWindow({ isOpen, setIsOpen, onUnreadCountChan
         isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-90 pointer-events-none'
       }`}
       style={{
-        width: '360px',
-        height: '480px',
+        width: 'min(360px, calc(100vw - 2rem))',
+        height: 'min(480px, calc(100dvh - 7rem))',
         borderRadius: '24px',
         overflow: 'hidden',
         boxShadow: '0 20px 50px -10px rgba(0,0,0,0.25)',
@@ -222,7 +222,7 @@ export default function SupportChatWindow({ isOpen, setIsOpen, onUnreadCountChan
             <ConversationHeader.Actions>
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1 hover:bg-gray-100 rounded-full text-gray-500"
+                className="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-full text-gray-500"
                 aria-label="Close chat"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -241,7 +241,7 @@ export default function SupportChatWindow({ isOpen, setIsOpen, onUnreadCountChan
               </span>
               <button
                 onClick={handleReconnect}
-                style={{ fontSize: '11px', fontWeight: 700, color: '#003B4A', background: 'none', border: '1px solid #003B4A', borderRadius: '9999px', padding: '2px 10px', cursor: 'pointer' }}
+                style={{ fontSize: '11px', fontWeight: 700, color: '#003B4A', background: 'none', border: '1px solid #003B4A', borderRadius: '9999px', padding: '8px 14px', cursor: 'pointer' }}
               >
                 Reconnect
               </button>

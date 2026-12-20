@@ -193,7 +193,7 @@ export default function HomeContent({ initialData }) {
                 <div ref={featuredEmblaRef} className="overflow-hidden cursor-grab active:cursor-grabbing">
                   <div className="flex gap-5 pb-3 pt-1">
                     {featuredProducts.slice(0, 8).map((product) => (
-                      <div key={product.id} className="flex-none w-[224px]">
+                      <div key={product.id} className="flex-none w-[64vw] max-w-[224px] sm:w-[224px]">
                         <ProductCard product={product} />
                       </div>
                     ))}
@@ -232,7 +232,7 @@ export default function HomeContent({ initialData }) {
             <div ref={newArrivalsEmblaRef} className="overflow-hidden cursor-grab active:cursor-grabbing">
               <div className="flex gap-5 pb-3 pt-1">
                 {newArrivals.slice(0, 8).map((product) => (
-                  <div key={product.id} className="flex-none w-[224px]">
+                  <div key={product.id} className="flex-none w-[64vw] max-w-[224px] sm:w-[224px]">
                     <ProductCard product={product} />
                   </div>
                 ))}
@@ -251,12 +251,12 @@ export default function HomeContent({ initialData }) {
       {/* 11. CLOSING CTA SECTION */}
       <section className="py-16 md:py-22 bg-[#FAF8F3]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="bg-[#003B4A] text-[#FAF8F3] rounded-2xl border border-[#002B36] px-8 py-14 md:px-16 md:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="bg-[#003B4A] text-[#FAF8F3] rounded-2xl border border-[#002B36] px-5 py-10 sm:px-8 sm:py-14 md:px-16 md:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="space-y-3 max-w-xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FAF8F3]/65">
                 Baksho Market
               </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08]">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08]">
                 {t.ready_to_shop || 'Ready to fill your kitchen?'}
               </h2>
               <p className="text-sm sm:text-base text-[#FAF8F3]/75 leading-relaxed">

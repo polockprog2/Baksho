@@ -130,12 +130,12 @@ export default function ProfilePage() {
     return (
         <div className="min-h-screen bg-[#F9F7F2] py-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h1 className="text-4xl md:text-5xl font-black text-[#003B4A] mb-12 uppercase tracking-tight">{t.my_profile}</h1>
+                <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#003B4A] mb-12 uppercase tracking-tight">{t.my_profile}</h1>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                     {/* Profile Sidebar */}
                     <div className="lg:col-span-1">
-                        <div className="bg-white rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 border border-gray-100 sticky top-28">
+                        <div className="bg-white rounded-2xl sm:rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-6 sm:p-8 border border-gray-100 lg:sticky lg:top-32">
                             <div className="text-center mb-8">
                                 <div className="w-24 h-24 bg-gradient-to-br from-[#003B4A] to-[#0A9396] rounded-full flex items-center justify-center text-white text-4xl font-black mx-auto mb-6 shadow-xl shadow-[#003B4A]/20">
                                     {getInitials()}
@@ -263,10 +263,12 @@ export default function ProfilePage() {
                                                             {t.default}
                                                         </span>
                                                     )}
-                                                    <button onClick={() => openEditAddress(address)} className="p-1 text-gray-400 hover:text-[#003B4A] transition-colors">
+                                                    <button onClick={() => openEditAddress(address)} className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-[#003B4A] transition-colors"
+                                                    aria-label="Edit address">
                                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                                                     </button>
-                                                    <button onClick={() => handleDeleteAddress(address.id)} className="p-1 text-gray-400 hover:text-red-500 transition-colors">
+                                                    <button onClick={() => handleDeleteAddress(address.id)} className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors"
+                                                    aria-label="Delete address">
                                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                                                     </button>
                                                 </div>
@@ -310,8 +312,8 @@ export default function ProfilePage() {
 
             {/* Edit Profile Modal */}
             {isEditProfileOpen && (
-                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] flex items-center justify-center p-4">
-                    <div className="bg-white rounded-[2.5rem] w-full max-w-md p-8 shadow-2xl animate-in zoom-in duration-200">
+                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] flex items-start sm:items-center justify-center p-4 overflow-y-auto">
+                    <div className="bg-white rounded-2xl sm:rounded-[2.5rem] w-full max-w-md p-6 sm:p-8 my-auto shadow-2xl animate-in zoom-in duration-200">
                         <div className="flex justify-between items-center mb-8">
                             <h2 className="text-2xl font-black text-[#003B4A] uppercase tracking-wider">Edit Profile</h2>
                             <button onClick={() => setIsEditProfileOpen(false)} className="text-gray-400 hover:text-black">
@@ -324,7 +326,7 @@ export default function ProfilePage() {
                                 <input
                                     type="text"
                                     required
-                                    className="w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:ring-2 focus:ring-[#003B4A]/20 font-bold"
+                                    className="w-full px-4 py-3 sm:px-6 sm:py-4 bg-[#F9F7F2] border-none rounded-2xl focus:ring-2 focus:ring-[#003B4A]/20 font-bold"
                                     value={profileForm.name}
                                     onChange={e => setProfileForm(p => ({ ...p, name: e.target.value }))}
                                 />
@@ -333,7 +335,7 @@ export default function ProfilePage() {
                                 <label className="block text-xs font-black text-[#003B4A] uppercase tracking-widest">Phone Number</label>
                                 <input
                                     type="tel"
-                                    className="w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:ring-2 focus:ring-[#003B4A]/20 font-bold"
+                                    className="w-full px-4 py-3 sm:px-6 sm:py-4 bg-[#F9F7F2] border-none rounded-2xl focus:ring-2 focus:ring-[#003B4A]/20 font-bold"
                                     value={profileForm.phone}
                                     onChange={e => setProfileForm(p => ({ ...p, phone: e.target.value }))}
                                 />
@@ -352,8 +354,8 @@ export default function ProfilePage() {
 
             {/* Address Modal (Add/Edit) */}
             {isAddressModalOpen && (
-                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] flex items-center justify-center p-4 overflow-y-auto">
-                    <div className="bg-white rounded-[2.5rem] w-full max-w-lg p-8 shadow-2xl animate-in zoom-in duration-200 my-8">
+                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] flex items-start sm:items-center justify-center p-4 overflow-y-auto">
+                    <div className="bg-white rounded-2xl sm:rounded-[2.5rem] w-full max-w-lg p-6 sm:p-8 my-auto shadow-2xl animate-in zoom-in duration-200">
                         <div className="flex justify-between items-center mb-8">
                             <h2 className="text-2xl font-black text-[#003B4A] uppercase tracking-wider">
                                 {editingAddress ? 'Edit Address' : 'Add New Address'}
@@ -363,13 +365,13 @@ export default function ProfilePage() {
                             </button>
                         </div>
                         <form onSubmit={handleAddressSubmit} className="space-y-6">
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="col-span-2 space-y-2">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div className="sm:col-span-2 space-y-2">
                                     <label className="block text-xs font-black text-[#003B4A] uppercase tracking-widest">Street Address</label>
                                     <input
                                         type="text"
                                         required
-                                        className="w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:ring-2 focus:ring-[#003B4A]/20 font-bold"
+                                        className="w-full px-4 py-3 sm:px-6 sm:py-4 bg-[#F9F7F2] border-none rounded-2xl focus:ring-2 focus:ring-[#003B4A]/20 font-bold"
                                         value={addressForm.street}
                                         onChange={e => setAddressForm(p => ({ ...p, street: e.target.value }))}
                                     />
@@ -379,7 +381,7 @@ export default function ProfilePage() {
                                     <input
                                         type="text"
                                         required
-                                        className="w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:ring-2 focus:ring-[#003B4A]/20 font-bold"
+                                        className="w-full px-4 py-3 sm:px-6 sm:py-4 bg-[#F9F7F2] border-none rounded-2xl focus:ring-2 focus:ring-[#003B4A]/20 font-bold"
                                         value={addressForm.city}
                                         onChange={e => setAddressForm(p => ({ ...p, city: e.target.value }))}
                                     />
@@ -389,7 +391,7 @@ export default function ProfilePage() {
                                     <input
                                         type="text"
                                         required
-                                        className="w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:ring-2 focus:ring-[#003B4A]/20 font-bold"
+                                        className="w-full px-4 py-3 sm:px-6 sm:py-4 bg-[#F9F7F2] border-none rounded-2xl focus:ring-2 focus:ring-[#003B4A]/20 font-bold"
                                         value={addressForm.state}
                                         onChange={e => setAddressForm(p => ({ ...p, state: e.target.value }))}
                                     />
@@ -399,7 +401,7 @@ export default function ProfilePage() {
                                     <input
                                         type="text"
                                         required
-                                        className="w-full px-6 py-4 bg-[#F9F7F2] border-none rounded-2xl focus:ring-2 focus:ring-[#003B4A]/20 font-bold"
+                                        className="w-full px-4 py-3 sm:px-6 sm:py-4 bg-[#F9F7F2] border-none rounded-2xl focus:ring-2 focus:ring-[#003B4A]/20 font-bold"
                                         value={addressForm.zipCode}
                                         onChange={e => setAddressForm(p => ({ ...p, zipCode: e.target.value }))}
                                     />

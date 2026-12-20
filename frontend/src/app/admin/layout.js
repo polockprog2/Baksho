@@ -13,7 +13,7 @@ export default function AdminLayout({ children }) {
     const pathname = usePathname();
     const router = useRouter();
     const { user, isAdmin, logout, isLoading } = useUser();
-    const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     useEffect(() => {
         if (!isLoading && !isAdmin()) {
@@ -46,10 +46,19 @@ export default function AdminLayout({ children }) {
     ];
 
     return (
-        <div className="flex h-screen bg-slate-50 overflow-hidden">
-            {/* Sidebar */}
+        <div className="flex h-dvh bg-slate-50 overflow-hidden">
+            {/* Backdrop (mobile) */}
+            {isSidebarOpen && (
+                <button
+                    aria-label="Close navigation"
+                    onClick={() => setIsSidebarOpen(false)}
+                    className="fixed inset-0 z-[90] bg-black/50 lg:hidden"
+                />
+            )}
+
+            {/* Sidebar — off-canvas drawer on mobile, static rail on desktop */}
             <aside
-                className={`bg-[#003B4A] text-white transition-all duration-300 flex flex-col z-[100] ${isSidebarOpen ? 'w-64' : 'w-20'}`}
+                className={`fixed inset-y-0 left-0 z-[100] -translate-x-full transition-transform duration-300 lg:static lg:translate-x-0 bg-[#003B4A] text-white flex flex-col ${isSidebarOpen ? 'w-64 translate-x-0' : 'w-20'}`}
             >
                 <div className="p-6 flex items-center justify-between">
                     <Link href="/admin" className={`font-black text-xl tracking-tighter flex items-center gap-2 ${!isSidebarOpen && 'hidden'}`}>
@@ -57,7 +66,7 @@ export default function AdminLayout({ children }) {
                     </Link>
                     <button
                         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-                        className="p-1.5 rounded-lg bg-[#002B36] hover:bg-[#001D24] transition-colors"
+                        className="w-10 h-10 flex items-center justify-center rounded-lg bg-[#002B36] hover:bg-[#001D24] transition-colors"
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isSidebarOpen ? "M11 19l-7-7 7-7m8 14l-7-7 7-7" : "M13 5l7 7-7 7M5 5l7 7-7 7"} />
@@ -100,9 +109,22 @@ export default function AdminLayout({ children }) {
 
             {/* Main Content Area */}
             <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
+                {/* Mobile menu toggle */}
+                <div className="lg:hidden flex items-center gap-3 p-4 bg-white border-b border-slate-200">
+                    <button
+                        onClick={() => setIsSidebarOpen(true)}
+                        className="w-10 h-10 flex items-center justify-center rounded-lg bg-[#003B4A] text-white"
+                        aria-label="Open navigation"
+                    >
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <span className="font-black text-[#003B4A]">📦 BAKSHO ADMIN</span>
+                </div>
 
                 {/* Content Wrapper */}
-                <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
+                <div className="flex-1 overflow-y-auto p-4 lg:p-8 custom-scrollbar">
                     {children}
                 </div>
             </main>

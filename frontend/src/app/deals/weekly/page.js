@@ -106,20 +106,20 @@ export default function WeeklyDealsPage() {
                 <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-red-400/10 to-transparent transform -skew-x-12 translate-x-32"></div>
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-16">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 md:gap-16">
                         <div className="animate-fade-in-up">
                             <div className="inline-flex items-center gap-2 bg-white text-red-700 px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-8 shadow-xl">
                                 <span className="animate-pulse">🔴</span> {t.live_now || "LIVE: LIMITED TIME OFFERS"}
                             </div>
-                            <h1 className="text-5xl md:text-8xl font-black mb-6 leading-[0.9] tracking-tighter">
+                            <h1 className="text-3xl sm:text-5xl md:text-8xl font-black mb-6 leading-[0.9] tracking-tighter break-words">
                                 {t.weekly_deals_title || "Weekly Deals"}
                             </h1>
-                            <p className="text-xl md:text-2xl text-red-100/80 mb-10 max-w-xl font-medium leading-relaxed">
+                            <p className="text-base sm:text-xl md:text-2xl text-red-100/80 mb-10 max-w-xl font-medium leading-relaxed">
                                 {t.weekly_deals_subtitle || "Exclusive flash sales on high-demand premium products. Refreshing every Monday morning."}
                             </p>
 
                             {/* Countdown Display */}
-                            <div className="flex gap-4 md:gap-6 mb-12">
+                            <div className="flex gap-2 sm:gap-4 md:gap-6 mb-12">
                                 {[
                                     { label: t.days || 'Days', value: timeLeft.days },
                                     { label: t.hours || 'Hrs', value: timeLeft.hours },
@@ -127,7 +127,7 @@ export default function WeeklyDealsPage() {
                                     { label: t.secs || 'Sec', value: timeLeft.seconds }
                                 ].map((unit, i) => (
                                     <div key={i} className="flex flex-col items-center">
-                                        <div className="w-16 h-16 md:w-20 md:h-20 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 flex items-center justify-center text-2xl md:text-3xl font-black mb-2 shadow-inner">
+                                        <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 flex items-center justify-center text-xl sm:text-2xl md:text-3xl font-black mb-2 shadow-inner">
                                             {String(unit.value).padStart(2, '0')}
                                         </div>
                                         <span className="text-[10px] uppercase font-black tracking-widest text-red-200">{unit.label}</span>
@@ -181,7 +181,7 @@ export default function WeeklyDealsPage() {
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-10">
+                            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-8 md:gap-10">
                                 {products.map((product, index) => (
                                     <div key={product.id} className="animate-fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
                                         <ProductCard product={product} />
@@ -190,7 +190,7 @@ export default function WeeklyDealsPage() {
                             </div>
                         </>
                     ) : (
-                        <div className="text-center py-32 bg-white rounded-[4rem] shadow-2xl shadow-gray-200/50 border border-gray-100">
+                        <div className="text-center py-12 sm:py-32 bg-white rounded-2xl sm:rounded-[4rem] shadow-2xl shadow-gray-200/50 border border-gray-100">
                             <div className="text-9xl mb-8">🫙</div>
                             <h2 className="text-4xl font-black text-[#1A1A1A] mb-4 uppercase tracking-tight">
                                 {error || (t.sold_out_deals || "All Weekly Deals Claimed")}

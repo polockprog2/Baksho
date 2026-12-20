@@ -52,7 +52,7 @@ export default function DealsCarousel({ products, badgeType = 'sale', isLoading 
     return (
         <div className="relative group/carousel">
             {/* Glassmorphic Navigation Arrows */}
-            <div className={`absolute left-0 top-1/2 -translate-y-1/2 z-30 transition-all duration-500 pointer-events-none ${canScrollPrev ? 'opacity-100 -translate-x-6' : 'opacity-0 translate-x-0'}`}>
+            <div className={`hidden md:block absolute left-0 top-1/2 -translate-y-1/2 z-30 transition-all duration-500 pointer-events-none ${canScrollPrev ? 'opacity-100 -translate-x-2' : 'opacity-0 translate-x-0'}`}>
                 <button
                     onClick={scrollPrev}
                     className="w-14 h-14 rounded-xl bg-white/90 backdrop-blur border border-[#E6E1D6] shadow-sm flex items-center justify-center text-[#003B4A] pointer-events-auto hover:bg-[#003B4A] hover:text-white hover:border-[#003B4A] transition-all group/arrow"
@@ -64,7 +64,7 @@ export default function DealsCarousel({ products, badgeType = 'sale', isLoading 
                 </button>
             </div>
 
-            <div className={`absolute right-0 top-1/2 -translate-y-1/2 z-30 transition-all duration-500 pointer-events-none ${canScrollNext ? 'opacity-100 translate-x-6' : 'opacity-0 translate-x-0'}`}>
+            <div className={`hidden md:block absolute right-0 top-1/2 -translate-y-1/2 z-30 transition-all duration-500 pointer-events-none ${canScrollNext ? 'opacity-100 translate-x-2' : 'opacity-0 translate-x-0'}`}>
                 <button
                     onClick={scrollNext}
                     className="w-14 h-14 rounded-xl bg-white/90 backdrop-blur border border-[#E6E1D6] shadow-sm flex items-center justify-center text-[#003B4A] pointer-events-auto hover:bg-[#003B4A] hover:text-white hover:border-[#003B4A] transition-all group/arrow"
@@ -77,21 +77,21 @@ export default function DealsCarousel({ products, badgeType = 'sale', isLoading 
             </div>
 
             {/* Edge Shadow Overlays */}
-            <div className={`absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#FAF8F3] to-transparent z-20 pointer-events-none transition-opacity duration-500 ${canScrollPrev ? 'opacity-100' : 'opacity-0'}`} />
-            <div className={`absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#FAF8F3] to-transparent z-20 pointer-events-none transition-opacity duration-500 ${canScrollNext ? 'opacity-100' : 'opacity-0'}`} />
+            <div className={`hidden sm:block absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-[#FAF8F3] to-transparent z-20 pointer-events-none transition-opacity duration-500 ${canScrollPrev ? 'opacity-100' : 'opacity-0'}`} />
+            <div className={`hidden sm:block absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-[#FAF8F3] to-transparent z-20 pointer-events-none transition-opacity duration-500 ${canScrollNext ? 'opacity-100' : 'opacity-0'}`} />
 
             {/* Embla Viewport */}
             <div ref={emblaRef} className="overflow-hidden cursor-grab active:cursor-grabbing pb-3 pt-4 px-2">
                 <div className="flex gap-6 md:gap-8">
                     {isLoading ? (
                         [...Array(6)].map((_, i) => (
-                            <div key={i} className="flex-none w-[280px]">
+                            <div key={i} className="flex-none w-[76vw] max-w-[280px] sm:w-[280px]">
                                 <SkeletonCard />
                             </div>
                         ))
                     ) : (
                         products.map((product) => (
-                            <div key={product.id} className="flex-none w-[280px] hover:z-10 transition-transform duration-500 hover:scale-[1.02]">
+                            <div key={product.id} className="flex-none w-[76vw] max-w-[280px] sm:w-[280px] hover:z-10 transition-transform duration-500 hover:scale-[1.02]">
                                 <ProductCard product={product} badgeType={badgeType} />
                             </div>
                         ))

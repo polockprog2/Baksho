@@ -111,11 +111,11 @@ export default function ProductDetailPage() {
                 </nav>
 
                 {/* Product Details Card */}
-                <div className="bg-white rounded-[3rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 md:p-12 mb-20 border border-gray-100">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div className="bg-white rounded-2xl md:rounded-[3rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-5 sm:p-8 md:p-12 mb-12 md:mb-20 border border-gray-100">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16">
                         {/* Product Image Section */}
                         <div className="relative group">
-                            <div className="aspect-square bg-[#F9F7F2] rounded-[2.5rem] flex items-center justify-center shadow-inner transition-transform duration-500 group-hover:scale-105 overflow-hidden p-8 relative">
+                            <div className="aspect-square bg-[#F9F7F2] rounded-2xl sm:rounded-[2.5rem] flex items-center justify-center shadow-inner transition-transform duration-500 group-hover:scale-105 overflow-hidden p-4 sm:p-8 relative">
                                 {mainImage ? (
                                     <Image
                                         src={mainImage}
@@ -145,10 +145,10 @@ export default function ProductDetailPage() {
 
                         {/* Product Info Section */}
                         <div className="flex flex-col justify-center">
-                            <h1 className="text-4xl md:text-5xl font-black text-[#003B4A] mb-4 leading-tight">{product.name}</h1>
+                            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#003B4A] mb-4 leading-tight break-words">{product.name}</h1>
 
                             {/* Rating and Reviews */}
-                            <div className="flex items-center gap-4 mb-8">
+                            <div className="flex flex-wrap items-center gap-2 sm:gap-4 mb-6">
                                 <div className="flex items-center bg-yellow-50 px-3 py-1 rounded-full border border-yellow-100">
                                     {[...Array(5)].map((_, i) => (
                                         <svg
@@ -162,7 +162,7 @@ export default function ProductDetailPage() {
                                     ))}
                                     <span className="ml-2 font-black text-[#003B4A]">{product.rating || 4.5}</span>
                                 </div>
-                                <span className="text-sm font-bold text-gray-400 uppercase tracking-widest">
+                                <span className="text-xs sm:text-sm font-bold text-gray-400 uppercase tracking-widest">
                                     {product.reviewsCount || 0} {t.reviews_label}
                                 </span>
                             </div>
@@ -175,7 +175,7 @@ export default function ProductDetailPage() {
                                         <button
                                             key={v.id}
                                             onClick={() => setSelectedVariant(v)}
-                                            className={`px-6 py-3 rounded-2xl font-black text-sm uppercase tracking-widest transition-all duration-300 border-2 ${selectedVariant?.id === v.id
+                                            className={`px-4 py-2.5 sm:px-6 sm:py-3 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-widest transition-all duration-300 border-2 ${selectedVariant?.id === v.id
                                                 ? 'bg-[#003B4A] border-[#003B4A] text-white shadow-lg shadow-[#003B4A]/20'
                                                 : 'bg-white border-gray-100 text-[#003B4A] hover:border-[#003B4A]/10'
                                                 }`}
@@ -187,12 +187,12 @@ export default function ProductDetailPage() {
                             </div>
 
                             {/* Pricing and Unit */}
-                            <div className="flex items-end gap-6 mb-10">
+                            <div className="flex flex-wrap items-end gap-2 sm:gap-6 mb-10">
                                 <div className="flex flex-col">
-                                    <span className="text-5xl font-black text-green-600">{formatPrice(selectedVariant?.price || 0)}</span>
+                                    <span className="text-3xl sm:text-5xl font-black text-green-600">{formatPrice(selectedVariant?.price || 0)}</span>
                                 </div>
                                 {selectedVariant?.originalPrice > selectedVariant?.price && (
-                                    <span className="text-2xl text-gray-300 line-through font-bold mb-1">{formatPrice(selectedVariant.originalPrice)}</span>
+                                    <span className="text-lg sm:text-2xl text-gray-300 line-through font-bold mb-1">{formatPrice(selectedVariant.originalPrice)}</span>
                                 )}
                             </div>
 
@@ -243,7 +243,7 @@ export default function ProductDetailPage() {
                                         <button
                                             onClick={handleAddToCart}
                                             disabled={selectedVariant.stock <= 0 || isAdding}
-                                            className={`flex-1 py-5 px-10 rounded-2xl font-black text-lg uppercase tracking-widest transition-all duration-300 shadow-xl ${selectedVariant.stock > 0
+                                            className={`flex-1 py-4 px-5 sm:py-5 sm:px-10 rounded-2xl font-black text-sm sm:text-lg uppercase tracking-widest transition-all duration-300 shadow-xl ${selectedVariant.stock > 0
                                                 ? isAdding
                                                     ? 'bg-emerald-500 text-white shadow-emerald-500/20 scale-[0.98]'
                                                     : 'bg-[#003B4A] text-white hover:bg-[#003B4A]/90 shadow-[#003B4A]/20 active:scale-[0.98]'
@@ -253,7 +253,7 @@ export default function ProductDetailPage() {
                                             {isAdding ? `✓ ${t.added_to_cart}` : selectedVariant.stock > 0 ? t.add_to_cart : t.out_of_stock}
                                         </button>
 
-                                        <Link href="/cart" className="sm:w-fit px-10 py-5 bg-white border-2 border-[#003B4A] text-[#003B4A] rounded-2xl font-black text-center text-lg uppercase tracking-widest hover:bg-[#003B4A] hover:text-white transition-all duration-300 active:scale-[0.98]">
+                                        <Link href="/cart" className="sm:w-fit px-5 py-4 sm:px-10 sm:py-5 bg-white border-2 border-[#003B4A] text-[#003B4A] rounded-2xl font-black text-center text-sm sm:text-lg uppercase tracking-widest hover:bg-[#003B4A] hover:text-white transition-all duration-300 active:scale-[0.98]">
                                             {t.view_cart}
                                         </Link>
                                     </div>
@@ -267,12 +267,12 @@ export default function ProductDetailPage() {
                 {relatedProducts.length > 0 && (
                     <div className="animate-fade-in-up">
                         <div className="flex items-center justify-between mb-10">
-                            <h2 className="text-3xl font-black text-[#003B4A] uppercase tracking-wider">{t.related_products}</h2>
+                            <h2 className="text-xl sm:text-3xl font-black text-[#003B4A] uppercase tracking-wider">{t.related_products}</h2>
                             <Link href="/products" className="text-green-600 font-black uppercase text-sm tracking-widest hover:underline transition-all underline-offset-8">
                                 {t.view_all} →
                             </Link>
                         </div>
-                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                             {relatedProducts.map((relatedProduct, index) => (
                                 <div key={relatedProduct.id} className="animate-fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
                                     <ProductCard product={relatedProduct} />
@@ -284,7 +284,7 @@ export default function ProductDetailPage() {
 
                 {/* Reviews Section */}
                 <div className="mt-20 animate-fade-in-up">
-                    <h2 className="text-3xl font-black text-[#003B4A] uppercase tracking-wider mb-10">Customer Reviews</h2>
+                    <h2 className="text-xl sm:text-3xl font-black text-[#003B4A] uppercase tracking-wider mb-10">Customer Reviews</h2>
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                         {/* Review Form */}
                         <div className="lg:col-span-1">

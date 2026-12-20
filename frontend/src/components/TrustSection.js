@@ -41,14 +41,14 @@ export default function TrustSection() {
                     {stats.map((stat, index) => (
                         <div
                             key={index}
-                            className={`px-6 py-8 md:px-8 md:py-10 text-center lg:text-left ${index % 2 === 1 ? 'border-l border-[#E6E1D6]' : ''
+                            className={`px-3 py-6 sm:px-6 sm:py-8 md:px-8 md:py-10 text-center lg:text-left ${index % 2 === 1 ? 'border-l border-[#E6E1D6]' : ''
                                 } ${index >= 2 ? 'border-t lg:border-t-0 border-[#E6E1D6]' : ''} ${index === 2 ? 'lg:border-l border-[#E6E1D6]' : ''
                                 }`}
                         >
                             <div className="text-3xl md:text-4xl font-extrabold text-[#003B4A] tracking-[-0.03em] mb-1.5">
                                 {stat.number}
                             </div>
-                            <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#142024] mb-1">
+                            <div className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#142024] mb-1">
                                 {stat.label}
                             </div>
                             <div className="text-xs text-[#6B7679]">

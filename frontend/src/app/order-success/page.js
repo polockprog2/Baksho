@@ -75,11 +75,11 @@ function OrderSuccessContent() {
                         </p>
 
                         {/* Order Summary Grid */}
-                        <div className="bg-[#F9F7F2] rounded-[2.5rem] p-8 md:p-10 mb-12 border border-gray-100 text-left">
+                        <div className="bg-[#F9F7F2] rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 md:p-10 mb-12 border border-gray-100 text-left">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
                                 <div className="space-y-1">
                                     <p className="text-xs font-black text-gray-400 uppercase tracking-widest">{t.order_number}</p>
-                                    <p className="font-black text-[#003B4A] text-xl">{order.id}</p>
+                                    <p className="font-black text-[#003B4A] text-xl break-all">{order.id}</p>
                                 </div>
                                 <div className="space-y-1">
                                     <p className="text-xs font-black text-gray-400 uppercase tracking-widest">{t.order_date}</p>
@@ -108,17 +108,17 @@ function OrderSuccessContent() {
                             <h3 className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mb-6">{t.order_items}</h3>
                             <div className="space-y-3">
                                 {order.items.map((item, index) => (
-                                    <div key={index} className="flex justify-between items-center p-5 bg-white rounded-2xl border border-gray-50 shadow-sm transition-hover">
-                                        <div className="flex items-center gap-4">
-                                            <div className="w-14 h-14 bg-[#F9F7F2] rounded-xl flex items-center justify-center text-3xl shadow-inner">
+                                    <div key={index} className="flex justify-between items-center gap-3 p-4 sm:p-5 bg-white rounded-2xl border border-gray-50 shadow-sm transition-hover">
+                                        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                                            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-[#F9F7F2] rounded-xl flex items-center justify-center text-2xl sm:text-3xl shadow-inner shrink-0">
                                                 🛒
                                             </div>
-                                            <div>
-                                                <p className="font-black text-[#003B4A]">{item.productName}</p>
+                                            <div className="min-w-0">
+                                                <p className="font-black text-[#003B4A] break-words">{item.productName}</p>
                                                 <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">{t.quantity}: {item.quantity}</p>
                                             </div>
                                         </div>
-                                        <p className="font-black text-[#003B4A]">{formatPrice(item.price * item.quantity)}</p>
+                                        <p className="font-black text-[#003B4A] shrink-0 whitespace-nowrap text-right">{formatPrice(item.price * item.quantity)}</p>
                                     </div>
                                 ))}
                             </div>

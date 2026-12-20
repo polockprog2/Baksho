@@ -48,22 +48,22 @@ export default function HeroBanner({ content }) {
                 }}
             />
 
-            <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 md:py-16 lg:py-20 relative z-10">
+            <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12 md:py-16 lg:py-20 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
 
                     {/* ── Left Column ── */}
-                    <div className="lg:col-span-6 flex flex-col justify-center order-2 lg:order-1 animate-fade-in-up">
+                    <div className="lg:col-span-6 min-w-0 flex flex-col justify-center order-2 lg:order-1 animate-fade-in-up">
 
                         {/* Editorial eyebrow */}
                         <div className="flex items-center gap-3 mb-6">
                             <span className="h-px w-8 bg-[#003B4A]" />
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#003B4A]/80">
+                            <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#003B4A]/80">
                                 {displayBadgeText}
                             </span>
                         </div>
 
                         {/* Headline */}
-                        <h1 className="text-[2.4rem] sm:text-5xl lg:text-[3.6rem] font-extrabold text-[#142024] leading-[1.06] tracking-[-0.03em] mb-5 max-w-2xl">
+                        <h1 className="text-[2rem] sm:text-5xl lg:text-[3.6rem] font-extrabold text-[#142024] leading-[1.06] tracking-[-0.03em] mb-5 max-w-2xl break-words">
                             {titleBefore && <span>{titleBefore}</span>}
                             {highlightWord && (
                                 <>
@@ -82,10 +82,10 @@ export default function HeroBanner({ content }) {
                         </p>
 
                         {/* CTAs */}
-                        <div className="flex flex-wrap items-center gap-4 mb-10">
+                        <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-10">
                             <Link
                                 href="/products"
-                                className="group inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#003B4A] text-[#FAF8F3] rounded-xl font-semibold text-sm tracking-wide hover:bg-[#002B36] transition-colors duration-200"
+                                className="group inline-flex items-center gap-2.5 px-5 py-3.5 sm:px-7 bg-[#003B4A] text-[#FAF8F3] rounded-xl font-semibold text-sm tracking-wide hover:bg-[#002B36] transition-colors duration-200"
                             >
                                 <span>{displayCTA}</span>
                                 <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -94,14 +94,14 @@ export default function HeroBanner({ content }) {
                             </Link>
                             <Link
                                 href="/categories"
-                                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-[#D4CEC0] text-[#142024] font-semibold text-sm hover:border-[#003B4A] hover:text-[#003B4A] transition-colors duration-200 bg-white/60"
+                                className="group inline-flex items-center gap-2 px-5 py-3.5 sm:px-6 rounded-xl border border-[#D4CEC0] text-[#142024] font-semibold text-sm hover:border-[#003B4A] hover:text-[#003B4A] transition-colors duration-200 bg-white/60"
                             >
                                 Browse Categories
                             </Link>
                         </div>
 
                         {/* Quiet hairline-separated proof row */}
-                        <div className="pt-6 border-t border-[#E6E1D6] flex flex-wrap items-center gap-6">
+                        <div className="pt-6 border-t border-[#E6E1D6] flex flex-wrap items-center gap-4 sm:gap-6">
                             <div className="flex items-center gap-3.5">
                                 <div className="flex -space-x-2">
                                     {[
@@ -130,7 +130,7 @@ export default function HeroBanner({ content }) {
 
                             <div className="hidden sm:block h-8 w-px bg-[#E6E1D6]" />
 
-                            <div className="flex items-center gap-6 text-xs text-[#525E61]">
+                            <div className="flex items-center gap-4 sm:gap-6 text-xs text-[#525E61]">
                                 <div>
                                     <p className="font-bold text-[#142024]">100% Organic</p>
                                     <p className="text-[#6B7679]">Certified fresh</p>

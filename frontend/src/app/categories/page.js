@@ -42,8 +42,8 @@ export default function CategoriesPage() {
         <div className="min-h-screen bg-[#F9F7F2] py-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16">
-                    <h1 className="text-4xl md:text-5xl font-black text-[#003B4A] mb-4 uppercase tracking-tight">{t.shop_by_category}</h1>
-                    <p className="text-xl text-gray-500 max-w-2xl mx-auto font-medium mb-8">
+                    <h1 className="text-3xl sm:text-5xl font-black text-[#003B4A] mb-4 uppercase tracking-tight">{t.shop_by_category}</h1>
+                    <p className="text-base sm:text-xl text-gray-500 max-w-2xl mx-auto font-medium mb-8">
                         {t.categories_desc}
                     </p>
                     {/* Search Bar */}
@@ -64,13 +64,13 @@ export default function CategoriesPage() {
                 </div>
 
                 {isLoading ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-8 mb-20">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8 mb-20">
                         {[...Array(8)].map((_, i) => (
                             <div key={i} className="aspect-[4/5] bg-gray-200 animate-pulse rounded-2xl border border-gray-100 shadow-sm"></div>
                         ))}
                     </div>
                 ) : filteredCategories.length > 0 ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-8 mb-20 animate-fade-in-up">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8 mb-20 animate-fade-in-up">
                         {filteredCategories.map((category) => (
                             <CategoryCard key={category.id} category={category} />
                         ))}
@@ -79,7 +79,7 @@ export default function CategoriesPage() {
                     <div className="text-center mb-20 py-16 bg-white flex flex-col items-center rounded-3xl border border-gray-100 shadow-sm">
                         <div className="text-6xl mb-6">🔍</div>
                         <h3 className="text-2xl font-black text-[#003B4A] mb-3">No categories found</h3>
-                        <p className="text-gray-500 max-w-sm">We couldn't find any category matching "{searchQuery}"</p>
+                        <p className="text-gray-500 max-w-sm break-words">We couldn't find any category matching "{searchQuery}"</p>
                         <button
                             onClick={() => setSearchQuery('')}
                             className="mt-8 px-8 py-3 bg-gradient-to-r from-teal-500 to-emerald-600 text-white rounded-full font-bold uppercase tracking-wide hover:shadow-lg transition-all transform hover:-translate-y-0.5"
@@ -90,16 +90,16 @@ export default function CategoriesPage() {
                 )}
 
                 {/* CTA Section */}
-                <div className="bg-gradient-to-br from-[#003B4A] via-[#005F73] to-[#0A9396] text-white rounded-[3rem] p-12 md:p-16 text-center relative overflow-hidden shadow-2xl shadow-[#003B4A]/20">
+                <div className="bg-gradient-to-br from-[#003B4A] via-[#005F73] to-[#0A9396] text-white rounded-2xl sm:rounded-[3rem] p-6 sm:p-12 md:p-16 text-center relative overflow-hidden shadow-2xl shadow-[#003B4A]/20">
                     <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -mr-48 -mt-48"></div>
                     <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -ml-48 -mb-48"></div>
 
                     <div className="relative z-10">
-                        <h2 className="text-3xl md:text-4xl font-black mb-6 uppercase tracking-wider">{t.cant_find}</h2>
-                        <p className="text-xl mb-10 text-teal-100 font-medium max-w-2xl mx-auto">
+                        <h2 className="text-2xl sm:text-4xl font-black mb-6 uppercase tracking-wider">{t.cant_find}</h2>
+                        <p className="text-base sm:text-xl mb-10 text-teal-100 font-medium max-w-2xl mx-auto">
                             {t.browse_all_products}
                         </p>
-                        <Link href="/products" className="inline-block bg-white text-[#003B4A] px-12 py-4 rounded-full font-black text-lg uppercase tracking-widest hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg">
+                        <Link href="/products" className="inline-block bg-white text-[#003B4A] px-5 py-3 sm:px-12 sm:py-4 rounded-full font-black text-xs sm:text-lg uppercase tracking-widest hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg">
                             {t.view_all_products}
                         </Link>
                     </div>

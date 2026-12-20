@@ -103,6 +103,14 @@ function ProductsContent() {
     const handleSortChange = (sort) => updateFilters({ sort });
     const handlePageChange = (page) => updateFilters({ page });
 
+    // Keep pagination narrow on mobile: current page ±2 with ellipses.
+    const pageWindow = [];
+    const windowStart = Math.max(1, pagination.page - 2);
+    const windowEnd = Math.min(pagination.totalPages, pagination.page + 2);
+    if (windowStart > 1) pageWindow.push(1, '…');
+    for (let p = windowStart; p <= windowEnd; p++) pageWindow.push(p);
+    if (windowEnd < pagination.totalPages) pageWindow.push('…', pagination.totalPages);
+
     const clearAllFilters = () => {
         router.push('/products');
     };
@@ -231,7 +239,7 @@ function ProductsContent() {
                                 <LoadingSpinner size="lg" />
                             </div>
                         ) : products.length > 0 ? (
-                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
                                 {products.map((product, index) => (
                                     <div key={product.id} className="animate-fade-in-up" style={{ animationDelay: `${index * 50}ms` }}>
                                         <ProductCard product={product} />
@@ -239,7 +247,7 @@ function ProductsContent() {
                                 ))}
                             </div>
                         ) : (
-                            <div className="bg-white rounded-2xl shadow-lg p-16 text-center border border-gray-200">
+                            <div className="bg-white rounded-2xl shadow-lg p-8 sm:p-16 text-center border border-gray-200">
                                 <div className="text-8xl mb-6">🔍</div>
                                 <h3 className="text-3xl font-black text-slate-900 mb-3">No Products Found</h3>
                                 <p className="text-gray-600 font-medium mb-8 max-w-md mx-auto">
@@ -258,30 +266,32 @@ function ProductsContent() {
 
                         {/* Pagination */}
                         {pagination.totalPages > 1 && (
-                            <div className="mt-12 flex justify-center gap-2">
+                            <div className="mt-8 sm:mt-12 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                                 <button
                                     disabled={pagination.page <= 1}
                                     onClick={() => handlePageChange(pagination.page - 1)}
-                                    className="px-4 py-2 bg-white border border-gray-200 rounded-lg font-bold text-slate-900 disabled:opacity-50 hover:bg-gray-50 transition-colors"
+                                    className="px-3 py-2 sm:px-4 bg-white border border-gray-200 rounded-lg font-bold text-xs sm:text-sm text-slate-900 disabled:opacity-50 hover:bg-gray-50 transition-colors"
                                 >
                                     Previous
                                 </button>
-                                {[...Array(pagination.totalPages)].map((_, i) => (
+                                {pageWindow.map((page, i) => typeof page === 'number' ? (
                                     <button
-                                        key={i + 1}
-                                        onClick={() => handlePageChange(i + 1)}
-                                        className={`w-10 h-10 rounded-lg font-bold transition-all ${pagination.page === i + 1
+                                        key={`page-${page}`}
+                                        onClick={() => handlePageChange(page)}
+                                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg font-bold text-sm transition-all ${pagination.page === page
                                             ? 'bg-slate-900 text-white'
                                             : 'bg-white border border-gray-200 text-slate-900 hover:bg-gray-50'
                                             }`}
                                     >
-                                        {i + 1}
+                                        {page}
                                     </button>
+                                ) : (
+                                    <span key={`ellipsis-${i}`} className="px-1 text-slate-400">…</span>
                                 ))}
                                 <button
                                     disabled={pagination.page >= pagination.totalPages}
                                     onClick={() => handlePageChange(pagination.page + 1)}
-                                    className="px-4 py-2 bg-white border border-gray-200 rounded-lg font-bold text-slate-900 disabled:opacity-50 hover:bg-gray-50 transition-colors"
+                                    className="px-3 py-2 sm:px-4 bg-white border border-gray-200 rounded-lg font-bold text-xs sm:text-sm text-slate-900 disabled:opacity-50 hover:bg-gray-50 transition-colors"
                                 >
                                     Next
                                 </button>

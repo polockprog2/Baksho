@@ -62,15 +62,15 @@ export default function ValueDealsPage() {
                 <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-amber-500/20 to-transparent skew-x-12 transform translate-x-24"></div>
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 md:gap-12">
                         <div className="animate-fade-in-up">
                             <div className="inline-flex items-center gap-2 bg-amber-500 text-white px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest mb-6 shadow-lg shadow-amber-500/20">
                                 <span>💰</span> {t.everyday_low_prices || "VALUE SAVINGS"}
                             </div>
-                            <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                            <h1 className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 leading-tight">
                                 {t.value_deals_title || "Value Deals"}
                             </h1>
-                            <p className="text-xl md:text-2xl text-amber-50/80 mb-10 max-w-xl font-medium leading-relaxed">
+                            <p className="text-base sm:text-xl md:text-2xl text-amber-50/80 mb-10 max-w-xl font-medium leading-relaxed">
                                 {t.value_deals_subtitle || "Wallet-friendly prices on quality products. Get more for your money every single day."}
                             </p>
                             <div className="flex flex-wrap gap-4">
@@ -119,7 +119,7 @@ export default function ValueDealsPage() {
                                 </span>
                             </div>
 
-                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-8">
                                 {products.map((product, index) => (
                                     <div key={product.id} className="animate-fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
                                         <ProductCard product={product} />
@@ -128,7 +128,7 @@ export default function ValueDealsPage() {
                             </div>
                         </>
                     ) : (
-                        <div className="text-center py-20 bg-white rounded-[3rem] shadow-xl border border-gray-100">
+                        <div className="text-center py-12 sm:py-20 bg-white rounded-2xl sm:rounded-[3rem] shadow-xl border border-gray-100">
                             <div className="text-8xl mb-6">🔍</div>
                             <h2 className="text-3xl font-black text-[#003B4A] mb-4 uppercase tracking-tight">
                                 {error || (t.no_deals_found || "No Value Deals Currently")}
@@ -150,18 +150,18 @@ export default function ValueDealsPage() {
             {/* Savings Features Section */}
             <section className="py-24 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-                        <div className="p-10 rounded-[2.5rem] bg-[#F9F7F2] border border-gray-100 flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-500">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12">
+                        <div className="p-6 sm:p-10 rounded-[2.5rem] bg-[#F9F7F2] border border-gray-100 flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-500">
                             <div className="w-20 h-20 bg-amber-100 rounded-[1.5rem] flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform">📉</div>
                             <h3 className="text-xl font-black text-[#003B4A] mb-4 uppercase tracking-tight">{t.lowest_price || "Market Lowest"}</h3>
                             <p className="text-gray-600 font-medium">We monitor market prices daily to ensure our value deals are unbeatable.</p>
                         </div>
-                        <div className="p-10 rounded-[2.5rem] bg-[#F9F7F2] border border-gray-100 flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-500">
+                        <div className="p-6 sm:p-10 rounded-[2.5rem] bg-[#F9F7F2] border border-gray-100 flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-500">
                             <div className="w-20 h-20 bg-green-100 rounded-[1.5rem] flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform">✓</div>
                             <h3 className="text-xl font-black text-[#003B4A] mb-4 uppercase tracking-tight">{t.premium_quality || "Premium Only"}</h3>
                             <p className="text-gray-600 font-medium">Unlike others, our value deals include top-tier brands and local organic produce.</p>
                         </div>
-                        <div className="p-10 rounded-[2.5rem] bg-[#F9F7F2] border border-gray-100 flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-500">
+                        <div className="p-6 sm:p-10 rounded-[2.5rem] bg-[#F9F7F2] border border-gray-100 flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-500">
                             <div className="w-20 h-20 bg-blue-100 rounded-[1.5rem] flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform">🚚</div>
                             <h3 className="text-xl font-black text-[#003B4A] mb-4 uppercase tracking-tight">{t.free_shipping || "Free Shipping"}</h3>
                             <p className="text-gray-600 font-medium">Apply value deals to reach your €50 threshold and get free doorstep delivery.</p>
@@ -173,11 +173,11 @@ export default function ValueDealsPage() {
             {/* Premium CTA Section */}
             <section className="py-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="bg-gradient-to-br from-[#003B4A] to-[#00222a] rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden shadow-2xl shadow-[#003B4A]/40">
+                    <div className="bg-gradient-to-br from-[#003B4A] to-[#00222a] rounded-2xl sm:rounded-[3rem] p-6 sm:p-12 md:p-20 text-center relative overflow-hidden shadow-2xl shadow-[#003B4A]/40">
                         {/* Abstract background element */}
                         <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
 
-                        <h2 className="text-4xl md:text-6xl font-black text-white mb-8 relative z-10 leading-tight">
+                        <h2 className="text-2xl sm:text-4xl md:text-6xl font-black text-white mb-8 relative z-10 leading-tight">
                             {t.start_saving_now || "Start Your Smart Savings Journey Today"}
                         </h2>
                         <p className="text-xl text-amber-50/70 mb-12 max-w-2xl mx-auto relative z-10">

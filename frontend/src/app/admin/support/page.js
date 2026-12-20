@@ -217,7 +217,7 @@ export default function SupportDashboard() {
       </div>
 
       {/* Main chat panel */}
-      <div className="h-[calc(100vh-320px)] min-h-[620px] bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden flex flex-col">
+      <div className="h-[calc(100dvh-14rem)] min-h-[420px] bg-white rounded-2xl sm:rounded-[2.5rem] shadow-xl border border-slate-100 overflow-auto sm:overflow-hidden flex flex-col">
         <MainContainer className="flex-1 flex overflow-hidden w-full h-full border-none">
 
           {/* Sidebar */}

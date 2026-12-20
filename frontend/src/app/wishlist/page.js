@@ -49,7 +49,7 @@ export default function WishlistPage() {
                 </div>
 
                 {/* Product Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
                     {wishlistItems.map((product) => {
                         const discountedPrice = product.discount > 0
                             ? product.price * (1 - product.discount / 100)
@@ -73,7 +73,7 @@ export default function WishlistPage() {
                                     {/* Remove button */}
                                     <button
                                         onClick={() => removeFromWishlist(product.id)}
-                                        className="absolute top-2 right-2 w-7 h-7 bg-red-50 border border-red-200 text-red-500 rounded-full flex items-center justify-center hover:bg-red-100 transition-colors z-10"
+                                        className="absolute top-2 right-2 w-10 h-10 bg-red-50 border border-red-200 text-red-500 rounded-full flex items-center justify-center hover:bg-red-100 transition-colors z-10"
                                         aria-label="Remove from wishlist"
                                     >
                                         <svg className="w-3.5 h-3.5" fill="currentColor" stroke="currentColor" viewBox="0 0 24 24">
@@ -99,7 +99,7 @@ export default function WishlistPage() {
                                         {product.inStock ? (
                                             <button
                                                 onClick={() => handleMoveToCart(product)}
-                                                className="w-full bg-[#003B4A] text-white text-[11px] font-bold py-2 rounded-lg hover:opacity-90 transition-opacity"
+                                                className="w-full bg-[#003B4A] text-white text-xs font-bold py-3 min-h-[44px] rounded-lg hover:opacity-90 transition-opacity"
                                             >
                                                 Move to Cart
                                             </button>

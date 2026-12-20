@@ -35,12 +35,12 @@ export default function CategoryCard({ category }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#003B4A]/90 via-black/40 to-black/10 group-hover:from-[#003B4A]/95 transition-all duration-500"></div>
 
                 {/* Content - Bottom Aligned */}
-                <div className="absolute inset-0 flex flex-col items-center justify-end p-6">
+                <div className="absolute inset-0 flex flex-col items-center justify-end p-4 sm:p-6">
                     <div className="w-full relative transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out flex flex-col items-center">
-                        <h3 className="text-lg md:text-xl font-black text-white text-center uppercase tracking-tight line-clamp-2 drop-shadow-md mb-2">
+                        <h3 className="text-base sm:text-xl font-black text-white text-center uppercase tracking-tight line-clamp-2 drop-shadow-md mb-2 break-words">
                             {category.name}
                         </h3>
-                        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                        <div className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-500 delay-100">
                             <span className="text-xs font-bold text-[#F6D58E] uppercase tracking-widest flex items-center gap-1 group/btn">
                                 Explore
                                 <svg className="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">

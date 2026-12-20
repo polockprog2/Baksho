@@ -123,7 +123,7 @@ export default function BannerSection() {
             >
                 {/* Main Slider Container */}
                 <div
-                    className="relative h-[420px] sm:h-[480px] md:h-[560px] lg:h-[600px] rounded-2xl border border-[#D8D1C2] overflow-hidden bg-[#003B4A]"
+                    className="relative h-[min(380px,58dvh)] sm:h-[480px] md:h-[560px] lg:h-[600px] rounded-2xl border border-[#D8D1C2] overflow-hidden bg-[#003B4A]"
                     style={{
                         boxShadow: '0 26px 60px -34px rgba(0,59,74,0.55), inset 0 0 0 1px rgba(255,255,255,0.06)',
                     }}
@@ -179,7 +179,7 @@ export default function BannerSection() {
                                     {/* Content Overlay */}
                                     <div className="absolute inset-0 z-[5] flex items-center">
                                         <div
-                                            className="px-8 sm:px-12 md:px-20 lg:px-24 max-w-3xl"
+                                            className="px-5 sm:px-12 md:px-20 lg:px-24 max-w-3xl"
                                             style={{
                                                 opacity: isActive ? 1 : 0,
                                                 transform: isActive ? 'translateY(0)' : 'translateY(24px)',
@@ -187,7 +187,7 @@ export default function BannerSection() {
                                             }}
                                         >
                                             {/* Badge */}
-                                            <div className="mb-6 md:mb-8">
+                                            <div className="mb-4 md:mb-8">
                                                 <span className="inline-flex items-center gap-2.5 px-4 py-2 bg-white/10 backdrop-blur-xl text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] rounded-full border border-white/15">
                                                     <span className="relative flex h-2 w-2">
                                                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E6B84C] opacity-75" />
@@ -198,7 +198,7 @@ export default function BannerSection() {
                                             </div>
 
                                             {/* Title — word-by-word stagger */}
-                                            <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white mb-4 md:mb-6 leading-[0.92] tracking-tighter">
+                                            <h2 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white mb-4 md:mb-6 leading-[0.92] tracking-tighter">
                                                 {banner.title.split(' ').map((word, i) => (
                                                     <span
                                                         key={i}
@@ -216,7 +216,7 @@ export default function BannerSection() {
 
                                             {/* Subtitle */}
                                             <p
-                                                className="text-base sm:text-lg md:text-xl text-gray-200/90 font-medium mb-8 md:mb-10 max-w-lg leading-relaxed"
+                                                className="text-sm sm:text-lg md:text-xl text-gray-200/90 font-medium mb-5 md:mb-10 max-w-lg leading-relaxed"
                                                 style={{
                                                     opacity: isActive ? 1 : 0,
                                                     transform: isActive ? 'translateY(0)' : 'translateY(20px)',
@@ -234,7 +234,7 @@ export default function BannerSection() {
                                                     transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.9s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.9s',
                                                 }}
                                             >
-                                                <span className="group/btn relative inline-flex items-center gap-3 px-8 sm:px-10 md:px-12 py-3.5 sm:py-4 md:py-5 bg-[#C85A32] text-white rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.15em] shadow-lg shadow-[#C85A32]/20 hover:bg-[#A94725] transition-colors duration-300 overflow-hidden">
+                                                <span className="group/btn relative inline-flex items-center gap-3 px-6 py-3 sm:px-10 sm:py-4 md:px-12 md:py-5 bg-[#C85A32] text-white rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.15em] shadow-lg shadow-[#C85A32]/20 hover:bg-[#A94725] transition-colors duration-300 overflow-hidden">
                                                     <span className="relative z-10 flex items-center gap-2">
                                                         {t.shop_now}
                                                         <svg className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -263,9 +263,9 @@ export default function BannerSection() {
                             </div>
 
                             {/* Bottom controls bar */}
-                            <div className="flex items-center justify-between px-6 sm:px-10 md:px-16 py-4 md:py-5 bg-gradient-to-t from-black/40 to-transparent">
+                            <div className="flex items-center justify-between px-4 sm:px-10 md:px-16 py-3 md:py-5 bg-gradient-to-t from-black/40 to-transparent">
                                 {/* Slide counter */}
-                                <div className="flex items-center gap-3 text-white/70 text-xs font-mono tracking-wider select-none">
+                                <div className="hidden sm:flex items-center gap-3 text-white/70 text-xs font-mono tracking-wider select-none">
                                     <span className="text-white font-bold text-sm">
                                         {String(currentIndex + 1).padStart(2, '0')}
                                     </span>
@@ -280,12 +280,16 @@ export default function BannerSection() {
                                             key={index}
                                             onClick={(e) => { e.preventDefault(); goToSlide(index); }}
                                             aria-label={`Go to slide ${index + 1}`}
-                                            className={`transition-all duration-500 rounded-full ${
-                                                currentIndex === index
-                                                    ? 'w-8 h-2 bg-[#C85A32] shadow-[0_0_12px_rgba(200,90,50,0.45)]'
-                                                    : 'w-2 h-2 bg-white/30 hover:bg-white/60'
-                                            }`}
-                                        />
+                                            className="w-8 h-8 flex items-center justify-center rounded-full"
+                                        >
+                                            <span
+                                                className={`block rounded-full transition-all duration-500 ${
+                                                    currentIndex === index
+                                                        ? 'w-6 h-2 bg-[#C85A32] shadow-[0_0_12px_rgba(200,90,50,0.45)]'
+                                                        : 'w-2 h-2 bg-white/30'
+                                                }`}
+                                            />
+                                        </button>
                                     ))}
                                 </div>
 
@@ -294,7 +298,7 @@ export default function BannerSection() {
                                     <button
                                         onClick={prevSlide}
                                         aria-label="Previous slide"
-                                        className="w-9 h-9 rounded-full bg-white/10 backdrop-blur-lg border border-white/10 text-white/70 flex items-center justify-center hover:bg-white/20 hover:text-white transition-all duration-300"
+                                        className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-lg border border-white/10 text-white/70 flex items-center justify-center hover:bg-white/20 hover:text-white transition-all duration-300"
                                     >
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
@@ -303,7 +307,7 @@ export default function BannerSection() {
                                     <button
                                         onClick={nextSlide}
                                         aria-label="Next slide"
-                                        className="w-9 h-9 rounded-full bg-white/10 backdrop-blur-lg border border-white/10 text-white/70 flex items-center justify-center hover:bg-white/20 hover:text-white transition-all duration-300"
+                                        className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-lg border border-white/10 text-white/70 flex items-center justify-center hover:bg-white/20 hover:text-white transition-all duration-300"
                                     >
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />

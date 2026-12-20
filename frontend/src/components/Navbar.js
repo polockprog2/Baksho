@@ -114,8 +114,8 @@ export default function Navbar() {
             </div>
 
             {/* Row 2: Main Bar */}
-            <div className="bg-white py-4 border-b border-gray-100 sticky top-0 md:relative z-50">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
+            <div className="bg-white py-4 border-b border-gray-100 relative md:sticky md:top-0 z-50">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-8">
                     {/* Logo (Animated Style) */}
                     <div className="flex items-center">
                         <Link href="/" className="logo-animated">
@@ -130,11 +130,11 @@ export default function Navbar() {
                     </div>
 
                     {/* Icons Section */}
-                    <div className="flex items-center gap-4 md:gap-6">
+                    <div className="flex items-center gap-2 sm:gap-4 md:gap-6">
                         {/* Language Switcher */}
                         {/* Language Switcher - Hide text on mobile */}
                         <div className="relative group">
-                            <div className="flex items-center gap-1 text-sm font-bold text-[#003B4A] cursor-pointer hover:opacity-80 transition-opacity">
+                            <div tabIndex={0} aria-label="Change language" className="flex items-center gap-1 text-sm font-bold text-[#003B4A] cursor-pointer hover:opacity-80 transition-opacity">
                                 <span className="text-xl">
                                     {language === 'EN' ? '🇬🇧' : language === 'BN' ? '🇧🇩' : '🇩🇪'}
                                 </span>
@@ -145,7 +145,7 @@ export default function Navbar() {
                             </div>
 
                             {/* Dropdown */}
-                            <div className="absolute top-full right-0 mt-2 bg-white border border-gray-100 rounded-lg shadow-xl py-2 w-32 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-[100]">
+                            <div className="absolute top-full right-0 mt-2 bg-white border border-gray-100 rounded-lg shadow-xl py-2 w-32 opacity-0 invisible group-hover:opacity-100 group-hover:visible focus-within:opacity-100 focus-within:visible transition-all z-[100]">
                                 <button
                                     onClick={() => changeLanguage('EN')}
                                     className={`w-full text-left px-4 py-2 hover:bg-[#F9F7F2] flex items-center gap-2 text-xs font-bold ${language === 'EN' ? 'text-[#003B4A]' : 'text-gray-500'}`}
@@ -168,8 +168,8 @@ export default function Navbar() {
                         </div>
 
                         {/* Wishlist - Hide on extra small */}
-                        <Link href="/wishlist" className="relative p-1 hover:opacity-70 transition-opacity hidden sm:block" aria-label="Wishlist">
-                            <svg className="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <Link href="/wishlist" className="relative p-2 hover:opacity-70 transition-opacity block" aria-label="Wishlist">
+                            <svg className="w-5 h-5 sm:w-6 sm:h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                             </svg>
                             {getWishlistCount() > 0 && (
@@ -214,7 +214,7 @@ export default function Navbar() {
                                     <span className="hidden lg:block font-medium text-gray-700">{user.name || 'User'}</span>
                                 </button>
 
-                                <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-sm shadow-xl border border-emerald-200 py-2 opacity-10 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                                <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-sm shadow-xl border border-emerald-200 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible focus-within:opacity-100 focus-within:visible transition-all">
                                     <Link href="/profile" className="block px-4 py-2 hover:bg-green-50 transition-colors text-gray-700">
                                         My Profile
                                     </Link>
@@ -242,9 +242,10 @@ export default function Navbar() {
                         {/* Mobile Menu Button */}
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className="md:hidden p-1 text-gray-800"
+                            className="md:hidden p-2.5 text-gray-800"
+                            aria-label="Open menu"
                         >
-                            <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                             </svg>
                         </button>
@@ -391,9 +392,17 @@ export default function Navbar() {
                                 </div>
                                 My Account
                             </Link>
-                            <div className="flex gap-4">
-                                <button className="flex-1 py-2 rounded-lg bg-white border border-gray-200 text-xs font-bold text-gray-600 shadow-sm" onClick={() => changeLanguage('EN')}>EN</button>
-                                <button className="flex-1 py-2 rounded-lg bg-white border border-gray-200 text-xs font-bold text-gray-600 shadow-sm" onClick={() => changeLanguage('BN')}>BN</button>
+                            <div className="flex gap-2 sm:gap-4">
+                                {[['EN', 'English'], ['BN', 'বাংলা'], ['DE', 'Deutsch']].map(([code, label]) => (
+                                    <button
+                                        key={code}
+                                        className="flex-1 py-3 rounded-lg bg-white border border-gray-200 text-xs font-bold text-gray-600 shadow-sm"
+                                        onClick={() => changeLanguage(code)}
+                                        aria-label={label}
+                                    >
+                                        {code}
+                                    </button>
+                                ))}
                             </div>
                         </div>
                     </div>

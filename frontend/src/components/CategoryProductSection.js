@@ -72,7 +72,7 @@ export default function CategoryProductSection({ category, title, viewAllLink, l
     if (!isLoading && products.length === 0) return null;
 
     return (
-        <section className="relative py-24 bg-white overflow-hidden first:pt-12">
+        <section className="relative py-14 sm:py-24 bg-white overflow-hidden first:pt-12">
             {/* Background Decorations */}
             <div className="absolute top-1/2 -right-24 w-64 h-64 bg-[#2F6F4E]/[0.06] rounded-full blur-3xl -z-10"></div>
             <div className="absolute bottom-0 -left-12 w-48 h-48 bg-[#C85A32]/[0.05] rounded-full blur-2xl -z-10"></div>
@@ -130,7 +130,7 @@ export default function CategoryProductSection({ category, title, viewAllLink, l
                     <div className="flex gap-4 md:gap-8 pb-8 pt-2">
                         {isLoading ? (
                             [...Array(6)].map((_, i) => (
-                                <div key={i} className="flex-none w-[200px] md:w-72">
+                                <div key={i} className="flex-none w-[58vw] max-w-[200px] sm:w-[200px] md:w-72">
                                     <SkeletonCard />
                                 </div>
                             ))
@@ -138,7 +138,7 @@ export default function CategoryProductSection({ category, title, viewAllLink, l
                             products.map((product, index) => (
                                 <div
                                     key={product.id}
-                                    className="flex-none w-[200px] md:w-72 animate-fade-in-up"
+                                    className="flex-none w-[58vw] max-w-[200px] sm:w-[200px] md:w-72 animate-fade-in-up"
                                     style={{ animationDelay: `${index * 50}ms` }}
                                 >
                                     <ProductCard product={product} />

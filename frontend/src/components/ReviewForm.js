@@ -9,7 +9,7 @@ function StarRatingInput({ value, onChange }) {
     const [hovered, setHovered] = useState(0);
 
     return (
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
             {[1, 2, 3, 4, 5].map((star) => (
                 <button
                     key={star}
@@ -17,11 +17,11 @@ function StarRatingInput({ value, onChange }) {
                     onClick={() => onChange(star)}
                     onMouseEnter={() => setHovered(star)}
                     onMouseLeave={() => setHovered(0)}
-                    className="cursor-pointer transition-transform duration-100 hover:scale-110"
+                    className="w-9 h-9 flex items-center justify-center cursor-pointer transition-transform duration-100 hover:scale-110"
                     aria-label={`Rate ${star} stars`}
                 >
                     <svg
-                        className={`w-8 h-8 ${star <= (hovered || value) ? 'text-yellow-400' : 'text-gray-200'}`}
+                        className={`w-7 h-7 sm:w-8 sm:h-8 ${star <= (hovered || value) ? 'text-yellow-400' : 'text-gray-200'}`}
                         fill="currentColor"
                         viewBox="0 0 20 20"
                     >
@@ -30,7 +30,7 @@ function StarRatingInput({ value, onChange }) {
                 </button>
             ))}
             {value > 0 && (
-                <span className="ml-2 text-sm font-black text-[#003B4A]">
+                <span className="ml-1 sm:ml-2 text-xs sm:text-sm font-black text-[#003B4A]">
                     {['', 'Poor', 'Fair', 'Good', 'Great', 'Excellent'][value]}
                 </span>
             )}
@@ -85,7 +85,7 @@ export default function ReviewForm({ productId, onReviewSubmitted }) {
     }
 
     return (
-        <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
+        <form onSubmit={handleSubmit} className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-gray-100 shadow-sm">
             <h3 className="text-lg font-black text-[#003B4A] mb-6">Write a Review</h3>
 
             {/* Star Rating */}
