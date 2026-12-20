@@ -28,9 +28,10 @@ const nextConfig = {
     let backendUrl = process.env.BACKEND_URL || configuredBackend || 'http://localhost:3001';
 
     if (process.env.NODE_ENV === 'production' && !process.env.BACKEND_URL && !configuredBackend) {
-      console.warn(
-        '[next.config] BACKEND_URL is missing in production. Set it to the deployed backend origin ' +
-        '(e.g. https://baksho-backend.onrender.com) or /api rewrites will target localhost and fail.'
+      throw new Error(
+        '[next.config] Production builds require BACKEND_URL (or NEXT_PUBLIC_API_URL). ' +
+        'Set BACKEND_URL to the deployed backend origin, e.g. https://baksho-backend.onrender.com. ' +
+        'Refusing to bake http://localhost:3001 into the deployment.'
       );
     }
 

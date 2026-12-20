@@ -3,14 +3,33 @@ const next = require("next");
 const { Server } = require("socket.io");
 const { PrismaClient } = require("@prisma/client");
 
-const globalForPrisma = global;
+// Share one PrismaClient with the route handlers (src/lib/prisma.js caches on
+// globalThis too), so the HTTP server and API routes never open two pools.
+const globalForPrisma = globalThis;
 const prisma = globalForPrisma.prisma || new PrismaClient();
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+globalForPrisma.prisma = prisma;
 
 const dev = process.env.NODE_ENV !== "production";
-const hostname = process.env.HOSTNAME || "localhost";
+const hostname = process.env.BIND_HOSTNAME || "0.0.0.0";
 const port = parseInt(process.env.PORT || "3001", 10);
-const allowedOrigin = process.env.ALLOWED_ORIGIN || "http://localhost:3000";
+
+// ALLOWED_ORIGIN may be a comma-separated list, and wildcard patterns such as
+// "https://*.vercel.app" cover Vercel preview deployments.
+const allowedOrigins = (process.env.ALLOWED_ORIGIN || "http://localhost:3000")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+function originAllowed(origin) {
+  if (!origin) return true; // same-origin / non-browser clients
+  return allowedOrigins.some((pattern) => {
+    if (pattern === "*") return true;
+    if (pattern.startsWith("*.")) {
+      return origin.startsWith("https://") && origin.endsWith(pattern.slice(1));
+    }
+    return origin === pattern;
+  });
+}
 
 const app = next({ dev, hostname, port });
 const handler = app.getRequestHandler();
@@ -20,6 +39,16 @@ const MAX_MSG_LENGTH = 2000;
 const RATE_LIMIT_MAX = 10;      // messages
 const RATE_LIMIT_WINDOW = 10000; // ms
 const ADMIN_TOKEN = process.env.ADMIN_SOCKET_TOKEN || "";
+
+if (!dev && !ADMIN_TOKEN) {
+  console.warn("[security] ADMIN_SOCKET_TOKEN is not set — admin socket events will be rejected in production.");
+}
+
+function isAdminAuthorized(socket, token) {
+  if (ADMIN_TOKEN) return token === ADMIN_TOKEN || socket.rooms.has("admin_room");
+  // Dev-only convenience; never allow unauthenticated admin access in production.
+  return dev;
+}
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -71,7 +100,7 @@ app.prepare().then(() => {
 
   const io = new Server(httpServer, {
     cors: {
-      origin: allowedOrigin,
+      origin: (origin, callback) => callback(null, originAllowed(origin)),
       methods: ["GET", "POST"],
       credentials: true,
     },
@@ -82,8 +111,8 @@ app.prepare().then(() => {
 
     // ── 1. Admin joins the admin room ─────────────────────────────────────────
     socket.on("join_admin", async ({ token } = {}) => {
-      // Token check — if ADMIN_TOKEN is configured, enforce it
-      if (ADMIN_TOKEN && token !== ADMIN_TOKEN) {
+      // Always enforce admin authorization in production
+      if (!isAdminAuthorized(socket, token)) {
         socket.emit("auth_error", "Invalid admin token");
         console.warn("Rejected admin join from:", socket.id);
         return;
@@ -180,7 +209,7 @@ app.prepare().then(() => {
 
     // ── 4. Admin sends a reply
     socket.on("admin_send_reply", async ({ sessionId, text, token } = {}) => {
-      if (ADMIN_TOKEN && token !== ADMIN_TOKEN && !socket.rooms.has("admin_room")) {
+      if (!isAdminAuthorized(socket, token)) {
         socket.emit("auth_error", "Invalid admin token");
         return;
       }
@@ -218,7 +247,7 @@ app.prepare().then(() => {
 
     // ── 5. Admin closes a session ─────────────────────────────────────────────
     socket.on("close_session", async ({ sessionId, token } = {}) => {
-      if (ADMIN_TOKEN && token !== ADMIN_TOKEN && !socket.rooms.has("admin_room")) {
+      if (!isAdminAuthorized(socket, token)) {
         socket.emit("auth_error", "Invalid admin token");
         return;
       }

@@ -14,7 +14,11 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # Build with environment variable for backend API
 ARG NEXT_PUBLIC_API_URL=http://backend:3001/api
+ARG BACKEND_URL=http://backend:3001
+ARG NEXT_PUBLIC_SUPPORT_SOCKET_URL=http://localhost:3001
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ENV BACKEND_URL=$BACKEND_URL
+ENV NEXT_PUBLIC_SUPPORT_SOCKET_URL=$NEXT_PUBLIC_SUPPORT_SOCKET_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 

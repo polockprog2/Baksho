@@ -3,7 +3,7 @@
 > **Last Updated:** 2026-12-19  
 > **Repo:** `e:\ecommerce-site01`  
 > **Purpose:** Single source of truth for any AI agent or developer taking over this repository.  
-> **Companion file:** See [SKILL.md](./SKILL.md) for step-by-step runbooks, recipes, and verification checklists.
+> **Companion files:** [SKILL.md](./SKILL.md) for runbooks/recipes; [DEPLOYMENT.md](./DEPLOYMENT.md) for the current deployment state, required Vercel env vars, and deploy checklist.
 
 ---
 
@@ -182,8 +182,8 @@ Despite `.kiro/specs/chat-support-supabase/`, the **live implementation uses Soc
   - Currently persisted in **`localStorage`** keyed by `cart_<user.id>` / `cart_guest` and `coupon_<user.id>` / `coupon_guest` (even though `backend/src/app/api/cart/route.js` exists in the backend!).
   - Tax is hardcoded at `8%` (`0.08`) on `(subtotal - discount)`. Delivery fee is `$0` above `$50` after discount, else `$4.99`.
 - **API calls (`frontend/src/api/apiClient.js`):**
-  - Uses `NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'` with `credentials: 'include'`.
-  - Next.js `rewrites()` in `frontend/next.config.mjs` also proxy `/api/:path*` to the backend (important for NextAuth cookies).
+  - Endpoint resolution is centralized in `frontend/src/config/api.js`. Dev uses `http://localhost:3001/api`; production uses same-origin `/api` (server builds an absolute URL from `VERCEL_URL`) unless `NEXT_PUBLIC_API_URL` is set.
+  - Next.js `rewrites()` in `frontend/next.config.mjs` proxies `/api/:path*` to `BACKEND_URL`; production builds fail fast if neither `BACKEND_URL` nor `NEXT_PUBLIC_API_URL` is set (no more baked-in localhost).
 - **Admin route guard:** `frontend/src/app/admin/layout.js` checks `isAdmin()` client-side and redirects non-admins to `/`.
 
 ---
@@ -193,7 +193,10 @@ Despite `.kiro/specs/chat-support-supabase/`, the **live implementation uses Soc
 ### `backend/.env`
 - `DATABASE_URL` — PostgreSQL connection string
 - `DIRECT_URL` — Direct PostgreSQL URL (for Prisma/Supabase pooler setups)
-- `NEXTAUTH_URL` — e.g. `http://localhost:3001`
+- `NEXTAUTH_URL` — the **public frontend origin**, e.g. `http://localhost:3000` (auth is served through frontend rewrites)
+- `ALLOWED_ORIGIN` — comma-separated origins, supports `https://*.vercel.app`
+- `ADMIN_SOCKET_TOKEN` — required in production; empty rejects all admin socket events
+- `BIND_HOSTNAME` — optional; replaces the PaaS-reserved `HOSTNAME`
 - `NEXTAUTH_SECRET` — **Must match frontend `NEXTAUTH_SECRET`**
 - `ALLOWED_ORIGIN` — CORS origin (default `http://localhost:3000`)
 - `FRONTEND_URL` — Base URL used in verification/reset emails
@@ -202,20 +205,23 @@ Despite `.kiro/specs/chat-support-supabase/`, the **live implementation uses Soc
 - `ADMIN_SOCKET_TOKEN` — Optional; if set, enforced on `join_admin` and `close_session`
 
 ### `frontend/.env.local`
-- `NEXT_PUBLIC_API_URL` — e.g. `http://localhost:3001/api`
-- `NEXT_PUBLIC_SUPPORT_SOCKET_URL` — Optional Socket.io server URL override
+- `NEXT_PUBLIC_API_URL` — local dev: `http://localhost:3001/api`; leave unset in production when using rewrites
+- `BACKEND_URL` — production backend origin used by rewrites (build-time); e.g. `https://baksho-backend.onrender.com`
+- `NEXT_PUBLIC_SUPPORT_SOCKET_URL` — public backend socket origin (`wss://...` in production)
+- `NEXT_PUBLIC_ADMIN_SOCKET_TOKEN` — admin socket token used by the admin UI
 - `NEXTAUTH_URL` — e.g. `http://localhost:3000`
 - `NEXTAUTH_SECRET` — **Must match backend `NEXTAUTH_SECRET`**
+- See `frontend/.env.example` and `backend/.env.example` for full templates.
 
 ---
 
 ## 9. Known Gotchas, Bugs & Tech Debt
 
-1. **Broken/URL-encoded admin order detail route:** `frontend/src/app/admin/orders/%5Bid%5D/page.js` has a literal `%5Bid%5D` directory name instead of `[id]`. Rename to `[id]` when touching admin orders.
-2. **Hardcoded port in `backend/server.js`:** Line 9 hardcodes `const port = 3001;` instead of `parseInt(process.env.PORT || "3001", 10)`. Relevant for Railway/cloud deploys (note commit `fc672af` removed hardcoded `PORT` env).
+1. **RESOLVED — admin order detail route:** the directory is now `frontend/src/app/admin/orders/[id]/page.js`. The old `%5Bid%5D` claim was stale.
+2. **RESOLVED — backend port/hostname:** `backend/server.js` uses `parseInt(process.env.PORT || "3001", 10)` and `BIND_HOSTNAME` (the PaaS-reserved `HOSTNAME` is no longer reused).
 3. **Cart split-brain:** `CartContext.js` stores cart in `localStorage`, while `backend/src/app/api/cart/route.js` provides a DB-backed cart API that isn't synced yet.
-4. **Socket.io CORS & admin auth:** `backend/server.js` uses `cors: { origin: "*" }`, and `ADMIN_SOCKET_TOKEN` is skipped when empty. Also `admin_send_reply` does not check `ADMIN_TOKEN`! Harden before production.
-5. **Dual PrismaClient instance:** `backend/server.js` constructs its own `new PrismaClient()` instead of reusing `backend/src/lib/prisma.js`.
+4. **RESOLVED — Socket.io CORS/admin auth:** `ALLOWED_ORIGIN` accepts comma-separated origins and `https://*.vercel.app` patterns; all admin socket events require `ADMIN_SOCKET_TOKEN` in production (empty token rejects them).
+5. **RESOLVED — Prisma singleton:** both `backend/server.js` and `backend/src/lib/prisma.js` cache the client on `globalThis`, so one pool is shared. Production builds call `prisma generate` via `npm run build`.
 6. **Cart PATCH/DELETE ownership:** In `backend/src/app/api/cart/route.js`, `PATCH` and `DELETE ?itemId=...` delete/update `cartItem` by `id` without verifying the item belongs to `req.session.user.id`'s cart.
 7. **Orders POST trusts client totals:** `backend/src/app/api/orders/route.js` accepts `subtotal`, `tax`, `deliveryFee`, `total`, and `item.price` from the request body instead of recomputing from DB prices and applying coupons server-side.
 8. **Case-sensitive filename:** `frontend/src/app/Favicon.ico` uses a capital `F`.

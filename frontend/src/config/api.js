@@ -35,3 +35,21 @@ export function getBackendOrigin() {
     const source = process.env.BACKEND_URL || configuredApiUrl || DEV_API_URL;
     return source.replace(/\/api\/?$/, '');
 }
+
+/**
+ * Socket.io runs on the backend, never on the Vercel frontend. Set
+ * NEXT_PUBLIC_SUPPORT_SOCKET_URL to the public backend origin (wss:// in prod).
+ */
+export function getSupportSocketUrl() {
+    if (process.env.NEXT_PUBLIC_SUPPORT_SOCKET_URL) {
+        return process.env.NEXT_PUBLIC_SUPPORT_SOCKET_URL;
+    }
+    if (process.env.NODE_ENV === 'production') {
+        // Avoid http://<vercel-host>:3001 and mixed content on HTTPS.
+        return typeof window !== 'undefined' ? window.location.origin : '';
+    }
+    if (typeof window !== 'undefined') {
+        return `http://${window.location.hostname}:3001`;
+    }
+    return 'http://localhost:3001';
+}

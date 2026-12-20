@@ -6,6 +6,27 @@ const RATE_LIMIT_WINDOW = 60 * 1000 // 1 minute
 const MAX_REQUESTS_AUTH = 30 // 30 requests per minute for auth endpoints
 const MAX_REQUESTS_API = 100 // 100 requests per minute for general API
 
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGIN || 'http://localhost:3000')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+
+function resolveAllowedOrigin(request) {
+  const origin = request.headers.get('origin')
+  if (!origin) return ALLOWED_ORIGINS[0]
+
+  const isAllowed = ALLOWED_ORIGINS.some((pattern) => {
+    if (pattern === '*') return true
+    if (pattern.startsWith('*.')) {
+      return origin.startsWith('https://') && origin.endsWith(pattern.slice(1))
+    }
+    return origin === pattern
+  })
+
+  // With credentials: true the header must echo an explicit origin, not "*".
+  return isAllowed ? origin : ALLOWED_ORIGINS[0]
+}
+
 function getRateLimitKey(request) {
     const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown'
     return ip
@@ -43,8 +64,7 @@ export function middleware(request) {
     const pathname = request.nextUrl.pathname
 
     // Add CORS headers
-    const allowedOrigin = process.env.ALLOWED_ORIGIN || 'http://localhost:3000'
-    response.headers.set('Access-Control-Allow-Origin', allowedOrigin)
+    response.headers.set('Access-Control-Allow-Origin', resolveAllowedOrigin(request))
     response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS')
     response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization')
     response.headers.set('Access-Control-Allow-Credentials', 'true')

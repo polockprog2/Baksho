@@ -166,7 +166,7 @@ If asked "what should we fix next?", prioritize from this verified list (details
 1. Fix literal folder name `frontend/src/app/admin/orders/%5Bid%5D/page.js` → `[id]/page.js`.
 2. Recompute order totals, coupon discounts, and prices server-side in `POST /api/orders`.
 3. Enforce cart item ownership in `PATCH` and `DELETE` handlers of `backend/src/app/api/cart/route.js`.
-4. Read `process.env.PORT` in `backend/server.js`, reuse `src/lib/prisma.js`, tighten Socket.io CORS, and check `ADMIN_SOCKET_TOKEN` on `admin_send_reply`.
+4. RESOLVED: backend uses `PORT`/`BIND_HOSTNAME`, shares the `globalThis` Prisma singleton, supports comma-separated/wildcard CORS origins, and requires `ADMIN_SOCKET_TOKEN` on all admin socket events in production.
 5. Sync `CartContext.js` with `/api/cart` for logged-in users (merge guest cart on login).
 6. Standardize older API routes to use `withAuth` / `withAdminAuth` and `handleApiError`.
 7. Update or remove outdated claims in `README.md` and `ARCHITECTURE.md`.

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { io } from 'socket.io-client';
+import { getSupportSocketUrl } from '@/config/api';
 import '@chatscope/chat-ui-kit-styles/dist/default/styles.min.css';
 import {
   MainContainer,
@@ -17,16 +18,6 @@ import {
 } from '@chatscope/chat-ui-kit-react';
 
 const ADMIN_TOKEN = process.env.NEXT_PUBLIC_ADMIN_SOCKET_TOKEN || '';
-
-const getSupportSocketUrl = () => {
-  if (typeof window !== 'undefined' && process.env.NEXT_PUBLIC_SUPPORT_SOCKET_URL) {
-    return process.env.NEXT_PUBLIC_SUPPORT_SOCKET_URL;
-  }
-  if (typeof window !== 'undefined') {
-    return `http://${window.location.hostname}:3001`;
-  }
-  return 'http://localhost:3001';
-};
 
 const getSendText = (value) => {
   if (typeof value === 'string') return value;

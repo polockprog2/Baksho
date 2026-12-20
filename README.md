@@ -330,9 +330,10 @@ curl http://localhost:3001/api/categories
 - Run `npm run db:push`
 
 **Frontend can't connect**
-- Ensure backend is on port 3001
-- Check NEXT_PUBLIC_API_URL
-- Verify CORS configuration
+- Local dev: backend must run on port 3001 and `frontend/.env.local` must set `NEXT_PUBLIC_API_URL=http://localhost:3001/api`
+- Production (Vercel): set `BACKEND_URL` (or `NEXT_PUBLIC_API_URL`) **at build time** and redeploy — `localhost:3001` never works on Vercel (see the build error from `next.config.mjs`)
+- Verify backend `ALLOWED_ORIGIN` includes the deployed frontend domain (comma-separated, `https://*.vercel.app` supported)
+- Copy `frontend/.env.example` and `backend/.env.example` for the full variable list
 
 **Database errors**
 - Run `npm run db:reset`
