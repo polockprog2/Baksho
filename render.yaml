@@ -1,0 +1,35 @@
+# Render Blueprint — Baksho backend (free web service)
+# Deploy from: https://dashboard.render.com/select-repo
+# Keep secrets out of this file: sync:false makes Render prompt for them.
+
+services:
+  - type: web
+    name: baksho-backend
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: NEXTAUTH_SECRET
+        sync: false
+      - key: NEXTAUTH_URL
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: ADMIN_SOCKET_TOKEN
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: EMAIL_FROM
+        value: onboarding@resend.dev
+      - key: RESEND_API_KEY
+        sync: false

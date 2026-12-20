@@ -103,3 +103,50 @@ Templates: `frontend/.env.example`, `backend/.env.example`.
 3. `BACKEND_URL` is read by `next.config.mjs` at **build** time, not runtime.
 4. Admin socket access must never be open in production.
 5. Verify with lint + both builds before finishing deployment work.
+
+---
+
+## 8. Railway setup status (2026-12-20)
+
+**Account:** `samirislampolock18@gmail.com` · workspace `polockprog2's Projects`
+**Project reused:** `sincere-beauty` (`01710af2-e9ad-4e40-87a4-8839ff190d4d`), environment `production`
+**Services:** `Baksho` backend (`9f2aa1d1-19de-45e2-8efd-f5e149945847`), `Postgres` (`32b5e4ea-ac9d-4154-b14d-dff9feef8131`)
+**Backend domain:** `https://baksho-production.up.railway.app` (target port corrected to `3001`)
+
+Applied and verified:
+- `DATABASE_URL` / `DIRECT_URL` now reference `${{Postgres.DATABASE_URL}}` (previously Supabase)
+- `ALLOWED_ORIGIN=https://baksho.vercel.app,https://*.vercel.app`
+- `FRONTEND_URL` / `NEXTAUTH_URL=https://baksho.vercel.app`
+- `ADMIN_SOCKET_TOKEN` generated and set (value not recorded here)
+- Stale `HOSTNAME` variable removed
+- Service config: `buildCommand=npm run build`, `startCommand=npm start`; Dockerfile builder remains (the backend Dockerfile already runs `prisma generate && next build` and starts `node server.js`)
+
+**BLOCKER:** the Railway trial has expired. `railway add --service frontend` and `railway redeploy --from-source` both fail with "Your trial has expired. Please select a plan to continue using Railway." Existing-service variable edits still work. No deployment was performed, so the backend is still not running.
+
+**Next actions after upgrading the plan:**
+1. Redeploy backend: `railway redeploy --service Baksho --from-source --yes`, then poll `railway deployment list --service Baksho --json` for `SUCCESS`.
+2. Push the Prisma schema to the fresh Railway Postgres: `railway run --service Baksho npm run db:push` (the old Supabase database is no longer wired).
+3. Add the frontend service: `railway add --service frontend --json`; set `source.repo=polockprog2/Baksho`, `source.branch=main`, `source.rootDirectory=/frontend`; set `BACKEND_URL=https://baksho-production.up.railway.app`, `NEXTAUTH_SECRET=${{Baksho.NEXTAUTH_SECRET}}`, `NEXTAUTH_URL=https://<frontend-domain>`, `NEXT_PUBLIC_SUPPORT_SOCKET_URL=wss://baksho-production.up.railway.app`, `NEXT_PUBLIC_ADMIN_SOCKET_TOKEN=${{Baksho.ADMIN_SOCKET_TOKEN}}`; add a domain; deploy.
+4. Alternatively keep the frontend on Vercel and set `BACKEND_URL=https://baksho-production.up.railway.app` and `NEXT_PUBLIC_SUPPORT_SOCKET_URL=wss://baksho-production.up.railway.app` there.
+5. Verify `GET https://baksho-production.up.railway.app/api/health`.
+
+---
+
+## 9. Zero-cost alternative when Railway trial has expired
+
+Recommended free stack (no card required):
+
+| Layer | Free host | Notes |
+| --- | --- | --- |
+| Frontend | Vercel (already deployed) | `baksho.vercel.app` |
+| Backend | **Render free web service** | `render.yaml` at repo root; Node + WebSockets supported; 750 free instance-hours/month; spins down after 15 min idle and wakes on next request (~1 min cold start) |
+| Database | Existing Supabase free Postgres | Reuse the original `DATABASE_URL`/`DIRECT_URL` from `backend/.env`; do NOT use Render's free Postgres (it expires 30 days after creation) |
+
+Deploy steps:
+1. Sign up at https://dashboard.render.com/register (GitHub login works).
+2. Create a new **Blueprint** from repo `polockprog2/Baksho`; it will read `render.yaml`.
+3. Fill the prompted secrets: `DATABASE_URL`, `DIRECT_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL=https://baksho.vercel.app`, `ALLOWED_ORIGIN=https://baksho.vercel.app,https://*.vercel.app`, `ADMIN_SOCKET_TOKEN`, `FRONTEND_URL=https://baksho.vercel.app`, `RESEND_API_KEY` (optional).
+4. Render gives a URL like `https://baksho-backend.onrender.com`. Verify `GET /api/health`.
+5. In Vercel set `BACKEND_URL=https://baksho-backend.onrender.com` and `NEXT_PUBLIC_SUPPORT_SOCKET_URL=wss://baksho-backend.onrender.com`, then rebuild/redeploy.
+
+Other free options considered: Railway Free ($0, permanent, but user opted out), Cloudflare Tunnel from an always-on local machine (free but not real hosting), Oracle Cloud Always Free VM (always-on but heavy setup), Neon free Postgres (database only). Koyeb no longer has a free plan.
