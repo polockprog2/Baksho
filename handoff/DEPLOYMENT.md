@@ -168,4 +168,20 @@ Vercel project `baksho` (linked from repo root; Root Directory `frontend`):
 
 Note: Render free web services sleep after ~15 min idle and wake on the next request (~1 min cold start). An active WebSocket keeps the service awake.
 
-Two stray Vercel projects were accidentally created while locating the right project: `frontend` and `ecommerce-site01`. They are unused and safe to delete (needs user approval).
+Two stray Vercel projects were accidentally created while locating the right project: `frontend` and `ecommerce-site01`. Both were deleted with user approval.
+
+### Final verification (2026-12-20)
+
+Found and fixed a subtle SSR bug: `src/config/api.js` used `VERCEL_URL` (a protected preview deployment URL) for server-side API calls, so homepage SSR fetches failed with `[object Object]` even though the browser-side proxy worked. Fix: prefer `NEXT_PUBLIC_SITE_URL` (set to `https://baksho.vercel.app`) on the server; commit `d00d865`, auto-deployed to Vercel as `dpl_6dVAaJMw4A41qXmJytC81iBR1VBh`.
+
+Verified working:
+- Render service `baksho-backend-3xq0` is `not_suspended`, deploy `dep-dcjtq8ff3r2c7391stk0` is `live` (commit `60ee551`).
+- `GET /api/health` → status ok, DB connected.
+- Backend `/api/products`, `/api/categories`, `/api/settings/homepage`, `/api/reviews` all return live data.
+- Frontend rewrite `https://baksho.vercel.app/api/products?limit=2` returns the same data (proxy works).
+- WebSocket connect to `wss://baksho-backend-3xq0.onrender.com` succeeds.
+- Vercel `ADMIN_SOCKET_TOKEN` matches Render's `ADMIN_SOCKET_TOKEN` (compared by hash, values never printed).
+- Homepage SSR now renders products, categories, deals, featured items, new arrivals, and reviews.
+- No new Vercel runtime errors or 5xx request records after the fix; no Render error/critical logs since 14:04 UTC.
+
+All required Vercel env vars now include: `BACKEND_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPPORT_SOCKET_URL`, `NEXT_PUBLIC_ADMIN_SOCKET_TOKEN`.
