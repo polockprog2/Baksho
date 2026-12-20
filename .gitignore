@@ -41,3 +41,4 @@ next-env.d.ts
 # prisma
 /backend/prisma/*.db
 /backend/prisma/*.db-journal
+.env*

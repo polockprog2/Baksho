@@ -150,3 +150,22 @@ Deploy steps:
 5. In Vercel set `BACKEND_URL=https://baksho-backend.onrender.com` and `NEXT_PUBLIC_SUPPORT_SOCKET_URL=wss://baksho-backend.onrender.com`, then rebuild/redeploy.
 
 Other free options considered: Railway Free ($0, permanent, but user opted out), Cloudflare Tunnel from an always-on local machine (free but not real hosting), Oracle Cloud Always Free VM (always-on but heavy setup), Neon free Postgres (database only). Koyeb no longer has a free plan.
+
+### Render deployment — COMPLETED (2026-12-20)
+
+- Render workspace: `Baksho` (`tea-d9letm7lk1mc738l8ls0`)
+- Blueprint: `exs-dcjtokivcj2c73f4v2eg` from `polockprog2/Baksho` @ `main`, file `render.yaml`
+- Backend service: `baksho-backend-3xq0` / `srv-dcjtp1mq1p3s738bt5ag`, plan `free`, region Singapore
+- Backend URL: `https://baksho-backend-3xq0.onrender.com`
+- Deploy `dep-dcjtq8ff3r2c7391stk0` (commit `60ee551`) is **live**
+- `GET /api/health` → `{"status":"ok","db":"connected",...}`
+- First deploy failed because `@tailwindcss/postcss` was a devDependency pruned by the production build; fixed by moving `@tailwindcss/postcss` and `tailwindcss` into `dependencies` and refreshing `package-lock.json`.
+
+Vercel project `baksho` (linked from repo root; Root Directory `frontend`):
+- Added production env vars: `BACKEND_URL`, `NEXTAUTH_URL=https://baksho.vercel.app`, `NEXTAUTH_SECRET` (matches backend), `NEXT_PUBLIC_SUPPORT_SOCKET_URL=wss://baksho-backend-3xq0.onrender.com`, `NEXT_PUBLIC_ADMIN_SOCKET_TOKEN` (matches Render `ADMIN_SOCKET_TOKEN`)
+- `NEXT_PUBLIC_API_URL` is deliberately unset so production uses same-origin `/api` + rewrites
+- Production deploy `dpl_GivbBcHmkd1JcDv5U1ggQKeYLbm2` is READY at `https://baksho.vercel.app`; homepage verified rendering live categories/trust data.
+
+Note: Render free web services sleep after ~15 min idle and wake on the next request (~1 min cold start). An active WebSocket keeps the service awake.
+
+Two stray Vercel projects were accidentally created while locating the right project: `frontend` and `ecommerce-site01`. They are unused and safe to delete (needs user approval).
